@@ -12,6 +12,8 @@ import { AuthLayout } from '../../components/AuthLayout';
 import { TextField } from '../../components/TextField';
 import { Button } from '../../components/Button';
 import { cardClassName } from '../../components/Card';
+import { ErrorMessage } from '../../components/PageStatus';
+import { cn } from '../../lib/cn';
 
 export async function loader({ request }: Route.LoaderArgs) {
   const { user } = await getOptionalUser(request);
@@ -63,19 +65,15 @@ export default function Login({ actionData }: Route.ComponentProps) {
       switchPrompt={
         <>
           Don&apos;t have an account?{' '}
-          <Link to={paths.register(from)} className="text-blue-600 font-semibold hover:underline">
+          <Link to={paths.register(from)} className="font-semibold text-brand hover:underline">
             Sign up
           </Link>
         </>
       }
     >
-      <Form method="post" className={`${cardClassName} p-6 space-y-4`}>
+      <Form method="post" className={cn(cardClassName, 'space-y-4 p-6')}>
         <input type="hidden" name={AuthFormField.From} value={from} />
-        {actionData?.error && (
-          <p className="text-sm text-red-600 bg-red-50 border border-red-100 rounded-xl px-4 py-3">
-            {actionData.error}
-          </p>
-        )}
+        {actionData?.error && <ErrorMessage message={actionData.error} />}
         <TextField id="email" label="Email" name={AuthFormField.Email} type="email" required autoComplete="email" />
         <TextField
           id="password"

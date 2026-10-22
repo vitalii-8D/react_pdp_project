@@ -12,8 +12,11 @@ import { ChatFormField } from '../enums/chat-form-field.enum';
 import { ChatPresenceEventType } from '../enums/chat-presence-event-type.enum';
 import { paths } from '../lib/paths';
 import type { ChatMessageEntity, ChatRoomEntity } from '../lib/types';
+import { Badge } from './Badge';
 import { Button } from './Button';
 import { Card } from './Card';
+import { ChatMessageBubble } from './ChatMessageBubble';
+import { Input } from './Input';
 
 type ChatMutationResult = { error: string } | { ok: true };
 
@@ -155,54 +158,41 @@ export function ChatWindowV2({
   }
 
   return (
-    <div className="h-full flex flex-col gap-4">
-      <div className="flex items-center justify-between shrink-0">
+    <div className="flex h-full flex-col gap-4">
+      <div className="flex shrink-0 items-center justify-between">
         <div>
-          <h1 className="text-2xl font-black tracking-tight text-slate-900">{displayName}</h1>
-          {!room.isDirect && room.description && <p className="text-slate-500 text-sm mt-0.5">{room.description}</p>}
+          <h1 className="text-title text-foreground">{displayName}</h1>
+          {!room.isDirect && room.description && (
+            <p className="mt-0.5 text-sm text-foreground-subtle">{room.description}</p>
+          )}
           {room.isDirect && otherParticipant && (
-            <p className="text-slate-500 text-sm mt-0.5">{otherParticipant.email}</p>
+            <p className="mt-0.5 text-sm text-foreground-subtle">{otherParticipant.email}</p>
           )}
         </div>
-        <span
-          className={`text-xs font-semibold px-2.5 py-1 rounded-full ${
-            connected
-              ? 'bg-green-50 text-green-700 border border-green-100'
-              : 'bg-slate-100 text-slate-500 border border-slate-200'
-          }`}
-        >
+        <Badge tone={connected ? 'success' : 'muted'}>
           {connected ? 'Connected (GraphQL subscription)' : 'Connecting...'}
-        </span>
+        </Badge>
       </div>
 
-      {presence && <p className="text-xs text-slate-400 shrink-0">{presence}</p>}
-      {error && <p className="text-sm text-red-600 shrink-0">{error}</p>}
+      {presence && <p className="shrink-0 text-xs text-foreground-faint">{presence}</p>}
+      {error && <p className="shrink-0 text-sm text-danger">{error}</p>}
 
-      <Card className="p-4 flex-1 min-h-0 overflow-y-auto flex flex-col gap-3">
+      <Card className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto p-4">
         {messages.length === 0 ? (
-          <p className="text-slate-400 text-sm m-auto">No messages yet. Say hello!</p>
+          <p className="m-auto text-sm text-foreground-faint">No messages yet. Say hello!</p>
         ) : (
           messages.map((message) => {
             const isOwn = message.userId === currentUserId;
 
             return (
-              <div key={message.id} className={`cv-auto-sm flex flex-col ${isOwn ? 'items-end' : 'items-start'}`}>
-                <div
-                  className={`max-w-[75%] rounded-2xl px-4 py-2 text-sm ${
-                    message.isAdminBroadcast
-                      ? 'bg-amber-50 text-amber-900 border border-amber-200'
-                      : isOwn
-                        ? 'bg-blue-50 text-blue-900 border border-blue-100'
-                        : 'bg-slate-100 text-slate-800'
-                  }`}
-                >
-                  {message.isAdminBroadcast && (
-                    <p className="text-xs font-bold uppercase tracking-wide mb-1">Announcement</p>
-                  )}
-                  <p>{message.message}</p>
-                </div>
-                <span className="text-xs text-slate-400 mt-1">{isOwn ? 'You' : message.user.name}</span>
-              </div>
+              <ChatMessageBubble
+                key={message.id}
+                isOwn={isOwn}
+                isAnnouncement={!!message.isAdminBroadcast}
+                author={message.user.name}
+              >
+                <p>{message.message}</p>
+              </ChatMessageBubble>
             );
           })
         )}
@@ -210,11 +200,11 @@ export function ChatWindowV2({
 
       <div className="shrink-0">
         <form onSubmit={handleSendMessage} className="flex gap-2">
-          <input
+          <Input
             value={draft}
             onChange={(event) => setDraft(event.target.value)}
             placeholder="Type a message..."
-            className="flex-grow rounded-xl border border-slate-200 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            className="grow"
           />
           <Button type="submit" disabled={sending || !draft.trim()}>
             Send
@@ -223,14 +213,15 @@ export function ChatWindowV2({
       </div>
 
       {isAdmin && !room.isDirect && (
-        <Card className="p-4 space-y-2 bg-amber-50/50 border-amber-200 shrink-0">
-          <p className="text-sm font-bold text-amber-900">Broadcast to all rooms</p>
+        <Card className="shrink-0 space-y-2 border-announcement-accent bg-announcement-subtle/50 p-4">
+          <p className="text-sm font-bold text-announcement">Broadcast to all rooms</p>
           <form onSubmit={handleBroadcast} className="flex gap-2">
-            <input
+            <Input
+              tone="announcement"
               value={broadcastDraft}
               onChange={(event) => setBroadcastDraft(event.target.value)}
               placeholder="Announcement message..."
-              className="flex-grow rounded-xl border border-amber-200 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+              className="grow"
             />
             <Button type="submit" variant="secondary" disabled={broadcasting || !broadcastDraft.trim()}>
               Broadcast

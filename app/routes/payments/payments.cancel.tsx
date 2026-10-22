@@ -17,12 +17,12 @@ export default function PaymentsCancel({ loaderData }: Route.ComponentProps) {
   const { postId } = loaderData;
 
   return (
-    <div className="max-w-xl mx-auto">
+    <div className="mx-auto max-w-xl">
       <Card className="p-8 text-center">
-        <h1 className="text-2xl font-black text-slate-900">Payment cancelled</h1>
-        <p className="text-slate-500 mt-2">Your post hasn&apos;t been published. You can try again any time.</p>
+        <h1 className="text-title text-foreground">Payment cancelled</h1>
+        <p className="mt-2 text-foreground-subtle">Your post hasn&apos;t been published. You can try again any time.</p>
 
-        <div className="flex items-center justify-center gap-3 mt-6">
+        <div className="mt-6 flex items-center justify-center gap-3">
           {postId && (
             <Link to={paths.myPostEdit(postId)} className={buttonStyles({ size: 'lg' })}>
               Back to Post

@@ -16,20 +16,23 @@ export function AuthLayout({ heading, subtitle, from, switchPrompt, children }: 
   const backTo = safeRedirectPath(from);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-50 px-4 py-10">
+    <div className="flex min-h-screen items-center justify-center bg-surface-subtle px-4 py-10">
       <div className="w-full max-w-sm">
-        <div className="text-center mb-8">
+        <div className="mb-8 text-center">
           <LogoMark size="lg" className="mx-auto mb-3" />
-          <h1 className="text-2xl font-black text-slate-900">{heading}</h1>
-          <p className="text-sm text-slate-500 mt-1">{subtitle}</p>
+          <h1 className="text-title text-foreground">{heading}</h1>
+          <p className="mt-1 text-sm text-foreground-subtle">{subtitle}</p>
         </div>
 
         {children}
 
-        <p className="text-center text-sm text-slate-500 mt-6">{switchPrompt}</p>
+        <p className="mt-6 text-center text-sm text-foreground-subtle">{switchPrompt}</p>
 
-        <p className="text-center text-sm mt-4">
-          <Link to={backTo} className="text-slate-500 font-semibold hover:text-slate-700 hover:underline">
+        <p className="mt-4 text-center text-sm">
+          <Link
+            to={backTo}
+            className="font-semibold text-foreground-subtle hover:text-foreground-secondary hover:underline"
+          >
             ← Back
           </Link>
         </p>

@@ -13,6 +13,7 @@ import { redirectToCheckout } from '../../lib/checkout';
 import { useStripePublishableKey } from '../../hooks/useStripePublishableKey';
 import { PostStatus } from '../../enums/post-status.enum';
 import { PostForm } from '../../components/PostForm';
+import { PageHeader } from '../../components/PageHeader';
 
 export async function loader({ context }: Route.LoaderArgs) {
   const token = requireTokenFromContext(context);
@@ -63,10 +64,7 @@ export default function NewPost({ loaderData, actionData }: Route.ComponentProps
 
   return (
     <div className="max-w-2xl space-y-6">
-      <div>
-        <h1 className="text-3xl font-black tracking-tight text-slate-900">Create Post</h1>
-        <p className="text-slate-500 mt-1">Share something new with the community.</p>
-      </div>
+      <PageHeader title="Create Post" description="Share something new with the community." />
 
       <PostForm
         categories={loaderData.categories}

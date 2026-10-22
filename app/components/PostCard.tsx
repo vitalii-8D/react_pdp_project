@@ -4,17 +4,18 @@ import { Link } from 'react-router';
 import { PostAuthorMeta } from './PostAuthorMeta';
 import { CategoryList } from './CategoryList';
 import { PostActionsBar } from './PostActionsBar';
+import { Badge, type BadgeTone } from './Badge';
 import { Card } from './Card';
 import { paths } from '../lib/paths';
 import { PostPaymentStatus } from '../enums/payment-status.enum';
 import type { PostEntity } from '../lib/types';
 
-const PAYMENT_STATUS_BADGE: Record<PostPaymentStatus, string> = {
-  [PostPaymentStatus.Succeeded]: 'bg-green-50 text-green-700 border-green-100',
-  [PostPaymentStatus.Pending]: 'bg-yellow-50 text-yellow-700 border-yellow-100',
-  [PostPaymentStatus.Failed]: 'bg-red-50 text-red-700 border-red-100',
-  [PostPaymentStatus.Refunded]: 'bg-slate-50 text-slate-500 border-slate-200',
-  [PostPaymentStatus.NotRequired]: '',
+const PAYMENT_STATUS_TONE: Record<PostPaymentStatus, BadgeTone> = {
+  [PostPaymentStatus.Succeeded]: 'success',
+  [PostPaymentStatus.Pending]: 'warning',
+  [PostPaymentStatus.Failed]: 'danger',
+  [PostPaymentStatus.Refunded]: 'neutral',
+  [PostPaymentStatus.NotRequired]: 'neutral',
 };
 
 const PAYMENT_STATUS_LABEL: Record<PostPaymentStatus, string> = {
@@ -33,9 +34,9 @@ export const PostCard = memo(function PostCard({ post, currentUserId }: { post: 
   const showPaymentBadge = isOwner && post.paymentStatus !== PostPaymentStatus.NotRequired;
 
   return (
-    <Card className="cv-auto p-6 sm:p-8 transition-all duration-300 hover:shadow-md hover:border-slate-300">
+    <Card className="p-6 transition-all duration-300 cv-auto hover:border-border-strong hover:shadow-md sm:p-8">
       <Link to={paths.postDetail(post.id, post.slug)} prefetch="intent" className="block">
-        <div className="flex justify-between items-start mb-4">
+        <div className="mb-4 flex items-start justify-between">
           <PostAuthorMeta
             author={post.author}
             createdAt={post.createdAt}
@@ -45,31 +46,25 @@ export const PostCard = memo(function PostCard({ post, currentUserId }: { post: 
 
           <div className="flex items-center gap-2">
             {showPaymentBadge && (
-              <span
-                className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold border ${PAYMENT_STATUS_BADGE[post.paymentStatus]}`}
-              >
-                {PAYMENT_STATUS_LABEL[post.paymentStatus]}
-              </span>
+              <Badge tone={PAYMENT_STATUS_TONE[post.paymentStatus]}>{PAYMENT_STATUS_LABEL[post.paymentStatus]}</Badge>
             )}
-            {isOwner && (
-              <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-100">
-                Your Post
-              </span>
-            )}
+            {isOwner && <Badge tone="brand">Your Post</Badge>}
           </div>
         </div>
 
-        <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mb-3 leading-tight">{post.title}</h2>
+        <h2 className="mb-3 text-xl leading-tight font-bold text-foreground sm:text-2xl">{post.title}</h2>
 
         {coverImage && (
           <img
             src={coverImage}
             alt={post.openGraphMetadata?.imageAlt ?? post.title}
-            className="w-full max-h-72 object-cover rounded-xl mb-4"
+            className="mb-4 max-h-72 w-full rounded-xl object-cover"
           />
         )}
 
-        <p className="text-slate-600 whitespace-pre-line mb-4 leading-relaxed text-sm sm:text-base">{post.content}</p>
+        <p className="mb-4 text-sm leading-relaxed whitespace-pre-line text-foreground-muted sm:text-base">
+          {post.content}
+        </p>
 
         <CategoryList categories={post.categories} />
       </Link>

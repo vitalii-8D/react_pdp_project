@@ -6,6 +6,7 @@ import { useDebouncedValue } from '../hooks/useDebouncedValue';
 import { paths } from '../lib/paths';
 import { MIN_QUERY_LENGTH } from '../lib/search-constants';
 import type { UserEntity } from '../lib/types';
+import { Input } from './Input';
 
 const DEBOUNCE_MS = 300;
 
@@ -53,31 +54,32 @@ export function UserSearch({
 
   return (
     <div>
-      <input
+      <Input
         value={query}
         onChange={(event) => setQuery(event.target.value)}
         placeholder="Search users to message (type at least 3 letters)..."
-        className="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
       />
 
-      {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
+      {error && <p className="mt-2 text-sm text-danger">{error}</p>}
 
       {trimmedQuery.length >= MIN_QUERY_LENGTH && (
-        <div className="mt-2 border border-slate-200 rounded-xl overflow-hidden">
+        <div className="mt-2 overflow-hidden rounded-xl border border-border">
           {results.length === 0 ? (
-            <p className="px-4 py-3 text-sm text-slate-400">{isSearching ? 'Searching...' : 'No users found.'}</p>
+            <p className="px-4 py-3 text-sm text-foreground-faint">
+              {isSearching ? 'Searching...' : 'No users found.'}
+            </p>
           ) : (
-            <ul className="divide-y divide-slate-100">
+            <ul className="divide-y divide-border-subtle">
               {results.map((user) => (
                 <li key={user.id}>
                   <button
                     type="button"
                     onClick={() => handleSelect(user.id)}
                     disabled={startDmFetcher.state !== 'idle'}
-                    className="w-full text-left px-4 py-2.5 text-sm hover:bg-slate-50 transition-colors disabled:opacity-60"
+                    className="w-full px-4 py-2.5 text-left text-sm transition-colors hover:bg-surface-subtle disabled:opacity-60"
                   >
-                    <span className="font-semibold text-slate-800">{user.name}</span>
-                    <span className="text-slate-400 ml-2">{user.email}</span>
+                    <span className="font-semibold text-foreground-body">{user.name}</span>
+                    <span className="ml-2 text-foreground-faint">{user.email}</span>
                   </button>
                 </li>
               ))}

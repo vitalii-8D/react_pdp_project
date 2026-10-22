@@ -14,6 +14,9 @@ import { TextField } from '../../components/TextField';
 import { AddressAutocompleteField } from '../../components/AddressAutocompleteField';
 import { ImageUploadField } from '../../components/ImageUploadField';
 import { Button, buttonStyles } from '../../components/Button';
+import { PageHeader } from '../../components/PageHeader';
+import { ErrorMessage } from '../../components/PageStatus';
+import { cn } from '../../lib/cn';
 
 export async function loader({ request, context }: Route.LoaderArgs) {
   // The auth middleware's user already carries the full avatar record - no need to fetch `me` again.
@@ -73,17 +76,10 @@ export default function EditProfile({ loaderData, actionData }: Route.ComponentP
 
   return (
     <div className="max-w-xl space-y-6">
-      <div>
-        <h1 className="text-3xl font-black tracking-tight text-slate-900">Edit Profile</h1>
-        <p className="text-slate-500 mt-1">Update your account information.</p>
-      </div>
+      <PageHeader title="Edit Profile" description="Update your account information." />
 
-      <Form method="post" className={`${cardClassName} p-6 sm:p-8 space-y-5`}>
-        {actionData?.error && (
-          <p className="text-sm text-red-600 bg-red-50 border border-red-100 rounded-xl px-4 py-3">
-            {actionData.error}
-          </p>
-        )}
+      <Form method="post" className={cn(cardClassName, 'space-y-5 p-6 sm:p-8')}>
+        {actionData?.error && <ErrorMessage message={actionData.error} />}
 
         <TextField id="name" label="Name" name={AuthFormField.Name} type="text" required defaultValue={user.name} />
 
@@ -112,7 +108,7 @@ export default function EditProfile({ loaderData, actionData }: Route.ComponentP
         <TextField
           id="password"
           label="New Password"
-          labelSuffix={<span className="text-slate-400 font-normal">(leave blank to keep current)</span>}
+          labelSuffix={<span className="font-normal text-foreground-faint">(leave blank to keep current)</span>}
           name={AuthFormField.Password}
           type="password"
           autoComplete="new-password"
@@ -144,7 +140,7 @@ export default function EditProfile({ loaderData, actionData }: Route.ComponentP
           onUploadingChange={setAvatarUploading}
         />
 
-        <div className="flex items-center justify-end space-x-3 pt-2">
+        <div className="flex items-center justify-end gap-3 pt-2">
           <Link to={paths.profile()} className={buttonStyles({ variant: 'secondary' })}>
             Cancel
           </Link>

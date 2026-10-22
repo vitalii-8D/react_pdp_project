@@ -5,6 +5,8 @@ import { ChatFormField } from '../enums/chat-form-field.enum';
 import type { ChatRoomEntity } from '../lib/types';
 import { Card } from './Card';
 import { Button } from './Button';
+import { EmptyState } from './EmptyState';
+import { PageHeader } from './PageHeader';
 import { TextField } from './TextField';
 import { UserSearch } from './UserSearch';
 
@@ -53,22 +55,17 @@ export function ChatRoomList({
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-black tracking-tight text-slate-900">{title}</h1>
-        <p className="text-slate-500 mt-1">{subtitle}</p>
-      </div>
+      <PageHeader title={title} description={subtitle} />
 
       {rooms.length === 0 ? (
-        <Card className="p-12 text-center">
-          <p className="text-slate-400 text-lg">No chat rooms yet.</p>
-        </Card>
+        <EmptyState title="No chat rooms yet." />
       ) : (
         <div className="grid gap-4 sm:grid-cols-2">
           {rooms.map((room) => (
             <Link key={room.id} to={roomPath(room.id)}>
-              <Card className="p-5 h-full hover:border-blue-200 hover:shadow-md transition-all">
-                <h2 className="font-bold text-slate-900">{room.name}</h2>
-                {room.description && <p className="text-sm text-slate-500 mt-1">{room.description}</p>}
+              <Card className="h-full p-5 transition-all hover:border-brand-accent hover:shadow-md">
+                <h2 className="font-bold text-foreground">{room.name}</h2>
+                {room.description && <p className="mt-1 text-sm text-foreground-subtle">{room.description}</p>}
               </Card>
             </Link>
           ))}
@@ -77,8 +74,8 @@ export function ChatRoomList({
 
       <div className="space-y-4">
         <div>
-          <h2 className="text-xl font-black tracking-tight text-slate-900">Direct Messages</h2>
-          <p className="text-slate-500 text-sm mt-1">Search for a user to start a private conversation.</p>
+          <h2 className="text-xl font-black tracking-tight text-foreground">Direct Messages</h2>
+          <p className="mt-1 text-sm text-foreground-subtle">Search for a user to start a private conversation.</p>
         </div>
 
         <UserSearch searchAction={searchAction} startDmAction={startDmAction} />
@@ -90,9 +87,9 @@ export function ChatRoomList({
 
               return (
                 <Link key={room.id} to={roomPath(room.id)}>
-                  <Card className="p-4 hover:border-blue-200 hover:shadow-md transition-all">
-                    <h3 className="font-bold text-slate-900">{otherParticipant?.name ?? room.name}</h3>
-                    {otherParticipant && <p className="text-sm text-slate-500">{otherParticipant.email}</p>}
+                  <Card className="p-4 transition-all hover:border-brand-accent hover:shadow-md">
+                    <h3 className="font-bold text-foreground">{otherParticipant?.name ?? room.name}</h3>
+                    {otherParticipant && <p className="text-sm text-foreground-subtle">{otherParticipant.email}</p>}
                   </Card>
                 </Link>
               );
@@ -102,9 +99,9 @@ export function ChatRoomList({
       </div>
 
       {isAdmin && (
-        <Card className="p-6 space-y-4">
-          <h2 className="font-bold text-slate-900">Create a room</h2>
-          {actionData && 'error' in actionData && <p className="text-sm text-red-600">{actionData.error}</p>}
+        <Card className="space-y-4 p-6">
+          <h2 className="font-bold text-foreground">Create a room</h2>
+          {actionData && 'error' in actionData && <p className="text-sm text-danger">{actionData.error}</p>}
           <Form ref={createFormRef} method="post" className="space-y-4">
             <TextField id={`${formIdPrefix}-room-name`} name={ChatFormField.Name} label="Name" required />
             <TextField

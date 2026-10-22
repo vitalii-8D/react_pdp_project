@@ -73,7 +73,7 @@ export default function PostDetail({ loaderData }: Route.ComponentProps) {
     <div className="space-y-6">
       <Link
         to={paths.posts()}
-        className="inline-flex items-center text-sm font-semibold text-slate-600 hover:text-blue-600 transition-colors"
+        className="inline-flex items-center text-sm font-semibold text-foreground-muted transition-colors hover:text-brand"
       >
         <Icons.ArrowLeft />
         Back to posts
@@ -89,19 +89,17 @@ export default function PostDetail({ loaderData }: Route.ComponentProps) {
           />
         </div>
 
-        <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-900 mb-4 leading-tight">
-          {post.title}
-        </h1>
+        <h1 className="mb-4 text-title leading-tight text-foreground sm:text-display">{post.title}</h1>
 
         {coverImage && (
           <img
             src={coverImage}
             alt={post.openGraphMetadata?.imageAlt ?? post.title}
-            className="w-full max-h-96 object-cover rounded-xl mb-6"
+            className="mb-6 max-h-96 w-full rounded-xl object-cover"
           />
         )}
 
-        <p className="text-slate-600 whitespace-pre-line mb-6 leading-relaxed">{post.content}</p>
+        <p className="mb-6 leading-relaxed whitespace-pre-line text-foreground-muted">{post.content}</p>
 
         <CategoryList categories={post.categories} />
 
@@ -116,12 +114,12 @@ export default function PostDetail({ loaderData }: Route.ComponentProps) {
         />
       </Card>
 
-      <Card className="p-6 sm:p-8 space-y-4">
+      <Card className="space-y-4 p-6 sm:p-8">
         {currentUserId && !isOwner && <CommentForm action={paths.postComments(post.id)} submitLabel="Post Comment" />}
 
         {!currentUserId && (
-          <p className="text-sm text-slate-500">
-            <Link to={paths.login(paths.postDetail(post.id, post.slug))} className="text-blue-600 font-semibold">
+          <p className="text-sm text-foreground-subtle">
+            <Link to={paths.login(paths.postDetail(post.id, post.slug))} className="font-semibold text-brand">
               Log in
             </Link>{' '}
             to leave a comment.

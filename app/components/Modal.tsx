@@ -1,6 +1,7 @@
-import clsx from 'clsx';
 import { useEffect, useEffectEvent, useRef } from 'react';
 import type { ReactNode } from 'react';
+
+import { cn } from '../lib/cn';
 
 const FOCUSABLE_SELECTOR = 'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])';
 
@@ -68,16 +69,16 @@ export function Modal({ open, onClose, role = 'dialog', ariaLabelledBy, classNam
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4">
-      <div className="absolute inset-0 bg-slate-900/40" onClick={onClose} />
+    <div className="fixed inset-0 z-50 flex items-end justify-center p-4 sm:items-center">
+      <div className="absolute inset-0 bg-overlay/40" onClick={onClose} />
       <div
         ref={panelRef}
         role={role}
         aria-modal="true"
         aria-labelledby={ariaLabelledBy}
         tabIndex={-1}
-        className={clsx(
-          'relative bg-white rounded-2xl shadow-xl border border-slate-200 p-6 w-full max-w-sm outline-none',
+        className={cn(
+          'relative w-full max-w-sm rounded-2xl border border-border bg-surface p-6 shadow-xl outline-hidden',
           className,
         )}
       >

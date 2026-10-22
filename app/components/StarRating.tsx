@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import clsx from 'clsx';
 
+import { cn } from '../lib/cn';
 import { Icons } from './Icons';
 
 const STARS = [1, 2, 3, 4, 5];
@@ -20,7 +20,7 @@ export function StarRating({ value, onChange, readOnly }: StarRatingProps) {
     <div className="flex items-center gap-1" onMouseLeave={() => setHover(null)}>
       {STARS.map((star) => {
         const filled = star <= displayValue;
-        const starClassName = clsx('w-5 h-5', filled ? 'text-yellow-400' : 'text-slate-300');
+        const starClassName = cn('size-5', filled ? 'text-rating' : 'text-foreground-disabled');
 
         if (!interactive) {
           return <Icons.Star key={star} className={starClassName} />;
@@ -32,7 +32,7 @@ export function StarRating({ value, onChange, readOnly }: StarRatingProps) {
             type="button"
             onMouseEnter={() => setHover(star)}
             onClick={() => onChange(star)}
-            className="cursor-pointer"
+            className="cursor-pointer rounded-sm outline-hidden focus-visible:ring-2 focus-visible:ring-focus-ring"
             aria-label={`Rate ${star} out of 5`}
           >
             <Icons.Star className={starClassName} />

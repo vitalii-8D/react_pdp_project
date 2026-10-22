@@ -38,19 +38,19 @@ export default function PaymentsSuccess({ loaderData }: Route.ComponentProps) {
   const { postId, status, failureReason } = loaderData;
 
   return (
-    <div className="max-w-xl mx-auto">
+    <div className="mx-auto max-w-xl">
       <Card className="p-8 text-center">
         {status === PaymentTransactionStatus.Succeeded && (
           <>
-            <h1 className="text-2xl font-black text-slate-900">Payment successful</h1>
-            <p className="text-slate-500 mt-2">Your post has been published.</p>
+            <h1 className="text-title text-foreground">Payment successful</h1>
+            <p className="mt-2 text-foreground-subtle">Your post has been published.</p>
           </>
         )}
 
         {status === PaymentTransactionStatus.Pending && (
           <>
-            <h1 className="text-2xl font-black text-slate-900">Payment processing</h1>
-            <p className="text-slate-500 mt-2">
+            <h1 className="text-title text-foreground">Payment processing</h1>
+            <p className="mt-2 text-foreground-subtle">
               We&apos;re still confirming your payment with Stripe — check back on My Posts shortly.
             </p>
           </>
@@ -58,19 +58,19 @@ export default function PaymentsSuccess({ loaderData }: Route.ComponentProps) {
 
         {status === PaymentTransactionStatus.Failed && (
           <>
-            <h1 className="text-2xl font-black text-slate-900">Payment failed</h1>
-            <p className="text-slate-500 mt-2">{failureReason ?? 'Something went wrong with your payment.'}</p>
+            <h1 className="text-title text-foreground">Payment failed</h1>
+            <p className="mt-2 text-foreground-subtle">{failureReason ?? 'Something went wrong with your payment.'}</p>
           </>
         )}
 
         {!status && (
           <>
-            <h1 className="text-2xl font-black text-slate-900">No payment found</h1>
-            <p className="text-slate-500 mt-2">We couldn&apos;t find a payment attempt for this post.</p>
+            <h1 className="text-title text-foreground">No payment found</h1>
+            <p className="mt-2 text-foreground-subtle">We couldn&apos;t find a payment attempt for this post.</p>
           </>
         )}
 
-        <div className="flex items-center justify-center gap-3 mt-6">
+        <div className="mt-6 flex items-center justify-center gap-3">
           <Link to={paths.myPosts()} className={buttonStyles({ size: 'lg' })}>
             Go to My Posts
           </Link>

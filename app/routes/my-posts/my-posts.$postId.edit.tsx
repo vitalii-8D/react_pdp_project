@@ -13,6 +13,7 @@ import { redirectToCheckout } from '../../lib/checkout';
 import { useStripePublishableKey } from '../../hooks/useStripePublishableKey';
 import { PostStatus } from '../../enums/post-status.enum';
 import { PostForm } from '../../components/PostForm';
+import { PageHeader } from '../../components/PageHeader';
 
 export async function loader({ request, params, context }: Route.LoaderArgs) {
   const { token, user } = await requireUserFromContext(request, context);
@@ -67,10 +68,7 @@ export default function EditPost({ loaderData, actionData }: Route.ComponentProp
 
   return (
     <div className="max-w-2xl space-y-6">
-      <div>
-        <h1 className="text-3xl font-black tracking-tight text-slate-900">Edit Post</h1>
-        <p className="text-slate-500 mt-1">Update your post and save your changes.</p>
-      </div>
+      <PageHeader title="Edit Post" description="Update your post and save your changes." />
 
       <PostForm
         categories={categories}

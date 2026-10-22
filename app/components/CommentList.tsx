@@ -10,9 +10,9 @@ interface CommentListProps {
 export function CommentList({ comments, postId, currentUserId }: CommentListProps) {
   return (
     <div>
-      <h2 className="text-lg font-bold text-slate-900 mb-2">Comments ({comments.length})</h2>
+      <h2 className="mb-2 text-lg font-bold text-foreground">Comments ({comments.length})</h2>
       {comments.length === 0 ? (
-        <p className="text-sm text-slate-400">No comments yet. Be the first to share your thoughts.</p>
+        <p className="text-sm text-foreground-faint">No comments yet. Be the first to share your thoughts.</p>
       ) : (
         <div>
           {comments.map((comment) => (

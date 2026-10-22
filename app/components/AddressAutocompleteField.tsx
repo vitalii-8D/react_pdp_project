@@ -4,6 +4,7 @@ import { useFetcher } from 'react-router';
 import { paths } from '../lib/paths';
 import { MIN_QUERY_LENGTH } from '../lib/search-constants';
 import type { AddressSuggestion } from '../routes/profile/profile.geocode';
+import { FieldLabel, Input } from './Input';
 
 const DEBOUNCE_MS = 500;
 
@@ -71,10 +72,8 @@ export function AddressAutocompleteField({
 
   return (
     <div className="relative">
-      <label htmlFor="address-autocomplete" className="block text-sm font-semibold text-slate-700 mb-1.5">
-        {label}
-      </label>
-      <input
+      <FieldLabel htmlFor="address-autocomplete">{label}</FieldLabel>
+      <Input
         id="address-autocomplete"
         name={cityFieldName}
         type="text"
@@ -92,22 +91,21 @@ export function AddressAutocompleteField({
         onBlur={() => setTimeout(() => setShowSuggestions(false), 150)}
         autoComplete="off"
         placeholder="Start typing your city or address..."
-        className="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
       />
       <input type="hidden" name={latFieldName} value={coords?.lat ?? ''} />
       <input type="hidden" name={lonFieldName} value={coords?.lon ?? ''} />
 
-      {hint && <p className="text-xs text-slate-400 mt-1">{hint}</p>}
+      {hint && <p className="mt-1 text-xs text-foreground-faint">{hint}</p>}
 
       {showSuggestions && trimmedCity.length >= MIN_QUERY_LENGTH && suggestions.length > 0 && (
-        <ul className="absolute z-10 mt-1 w-full border border-slate-200 rounded-xl overflow-hidden bg-white shadow-lg divide-y divide-slate-100">
+        <ul className="absolute z-10 mt-1 w-full divide-y divide-border-subtle overflow-hidden rounded-xl border border-border bg-surface shadow-lg">
           {suggestions.map((suggestion, index) => (
             <li key={`${suggestion.lat}-${suggestion.lon}-${index}`}>
               <button
                 type="button"
                 onMouseDown={(event) => event.preventDefault()}
                 onClick={() => handleSelect(suggestion)}
-                className="w-full text-left px-4 py-2.5 text-sm hover:bg-slate-50 transition-colors"
+                className="w-full px-4 py-2.5 text-left text-sm transition-colors hover:bg-surface-subtle"
               >
                 {suggestion.label}
               </button>

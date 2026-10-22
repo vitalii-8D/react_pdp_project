@@ -1,11 +1,12 @@
 import { useState } from 'react';
-import clsx from 'clsx';
 
 import type { UploadPurpose } from '../enums/upload-purpose.enum';
 import { ALLOWED_IMAGE_MIME_TYPES, MAX_UPLOAD_SIZE_BYTES } from '../lib/upload-constraints';
+import { cn } from '../lib/cn';
 import { paths } from '../lib/paths';
 import { TextField } from './TextField';
 import { buttonStyles } from './Button';
+import { fieldLabelClassName } from './Input';
 
 interface UploadedImageValue {
   key: string;
@@ -135,14 +136,14 @@ export function ImageUploadField({
 
   return (
     <div>
-      <span className="block text-sm font-semibold text-slate-700 mb-1.5">{label}</span>
+      <span className={fieldLabelClassName}>{label}</span>
 
       {preview && (
         <img
           src={preview}
           alt=""
-          className={clsx(
-            'max-h-40 w-auto object-contain border border-slate-200 mb-2',
+          className={cn(
+            'mb-2 max-h-40 w-auto border border-border object-contain',
             shape === 'circle' ? 'rounded-full' : 'rounded-xl',
           )}
         />
@@ -153,9 +154,9 @@ export function ImageUploadField({
         <input type="file" accept={ALLOWED_IMAGE_MIME_TYPES.join(',')} className="hidden" onChange={handleFileChange} />
       </label>
 
-      {hint && !errorMessage && <p className="text-xs text-slate-400 mt-1">{hint}</p>}
-      {status === 'uploading' && <p className="text-xs text-slate-500 mt-1">Uploading…</p>}
-      {errorMessage && <p className="text-xs text-red-600 mt-1">{errorMessage}</p>}
+      {hint && !errorMessage && <p className="mt-1 text-xs text-foreground-faint">{hint}</p>}
+      {status === 'uploading' && <p className="mt-1 text-xs text-foreground-subtle">Uploading…</p>}
+      {errorMessage && <p className="mt-1 text-xs text-danger">{errorMessage}</p>}
 
       <input type="hidden" name={fieldNames.key} value={current?.key ?? ''} />
       <input type="hidden" name={fieldNames.url} value={current?.url ?? ''} />

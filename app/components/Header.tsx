@@ -22,68 +22,68 @@ export function Header({ user }: { user?: UserEntity }) {
   const loginHref = paths.login(location.pathname + location.search);
 
   return (
-    <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between h-16 items-center">
-          <Link to={paths.posts()} className="flex items-center space-x-3 group">
+    <header className="sticky top-0 z-30 border-b border-border bg-surface/95 shadow-sm backdrop-blur-md">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <div className="flex h-16 items-center justify-between">
+          <Link to={paths.posts()} className="group flex items-center gap-3">
             <LogoMark className="transition-transform group-hover:scale-105" />
-            <span className="text-xl font-bold tracking-tight text-slate-900 group-hover:text-blue-600 transition-colors">
+            <span className="text-xl font-bold tracking-tight text-foreground transition-colors group-hover:text-brand">
               PostShare
             </span>
           </Link>
 
-          <nav className="hidden sm:flex space-x-1 sm:space-x-2">
+          <nav className="hidden gap-1 sm:flex sm:gap-2">
             <NavLink to={paths.posts()} isActive={isPosts}>
               <Icons.Post />
-              <span className="ml-2">Posts</span>
+              Posts
             </NavLink>
             {user && (
               <NavLink to={paths.myPosts()} isActive={isMyPosts}>
                 <Icons.MyPosts />
-                <span className="ml-2">My Posts</span>
+                My Posts
               </NavLink>
             )}
             {user && (
               <NavLink to={paths.chat()} isActive={isChat}>
                 <Icons.Chat />
-                <span className="ml-2">Chat</span>
+                Chat
               </NavLink>
             )}
             {user && (
               <NavLink to={paths.chatV2()} isActive={isChatV2}>
                 <Icons.Chat />
-                <span className="ml-2">Chat V2</span>
+                Chat V2
               </NavLink>
             )}
             {user && (
               <NavLink to={paths.users()} isActive={isUsers}>
                 <Icons.Users />
-                <span className="ml-2">Users</span>
+                Users
               </NavLink>
             )}
             {isAdmin && (
               <NavLink to={paths.analytics()} isActive={isAnalytics}>
                 <Icons.Analytics />
-                <span className="ml-2">Analytics</span>
+                Analytics
               </NavLink>
             )}
           </nav>
 
-          <div className="flex items-center space-x-3 sm:space-x-4">
+          <div className="flex items-center gap-3 sm:gap-4">
             {user ? (
               <>
-                <div className="flex items-center space-x-2 pl-2 sm:pl-3 border-l border-slate-200">
+                <div className="flex items-center gap-2 border-l border-border pl-2 sm:pl-3">
                   <Link
                     to={paths.profile()}
                     title="View profile"
-                    className="flex items-center space-x-2 focus:outline-none group focus:ring-2 focus:ring-blue-500 rounded-full p-1"
+                    className="group flex items-center gap-2 rounded-full p-1 outline-hidden focus-visible:ring-2 focus-visible:ring-focus-ring"
                   >
                     <img
-                      className="h-9 w-9 rounded-full object-cover ring-2 ring-transparent group-hover:ring-blue-500 transition-all duration-200"
+                      className="size-9 rounded-full object-cover ring-2 ring-transparent transition-all duration-200 group-hover:ring-focus-ring"
                       src={user.avatar?.url ?? avatarUrl(user.id)}
                       alt={user.name}
                     />
-                    <span className="hidden lg:block text-sm font-bold text-slate-800 group-hover:text-blue-600 transition-colors">
+                    <span className="hidden text-sm font-bold text-foreground-body transition-colors group-hover:text-brand lg:block">
                       {user.name}
                     </span>
                   </Link>
@@ -92,7 +92,7 @@ export function Header({ user }: { user?: UserEntity }) {
                     <button
                       type="submit"
                       title="Log out"
-                      className="p-1.5 rounded-xl text-slate-400 hover:text-red-500 hover:bg-red-50 transition-all"
+                      className="rounded-xl p-1.5 text-foreground-faint outline-hidden transition-all hover:bg-danger-subtle hover:text-danger-soft focus-visible:ring-2 focus-visible:ring-focus-ring"
                     >
                       <Icons.Logout />
                     </button>
@@ -107,44 +107,44 @@ export function Header({ user }: { user?: UserEntity }) {
           </div>
         </div>
 
-        <nav className="flex sm:hidden space-x-1 pb-3">
+        <nav className="flex gap-1 pb-3 sm:hidden">
           <NavLink to={paths.posts()} isActive={isPosts} size="sm">
             <Icons.Post />
-            <span className="ml-2">Posts</span>
+            Posts
           </NavLink>
 
           {user && (
             <NavLink to={paths.myPosts()} isActive={isMyPosts} size="sm">
               <Icons.MyPosts />
-              <span className="ml-2">My Posts</span>
+              My Posts
             </NavLink>
           )}
 
           {user && (
             <NavLink to={paths.chat()} isActive={isChat} size="sm">
               <Icons.Chat />
-              <span className="ml-2">Chat</span>
+              Chat
             </NavLink>
           )}
 
           {user && (
             <NavLink to={paths.chatV2()} isActive={isChatV2} size="sm">
               <Icons.Chat />
-              <span className="ml-2">Chat V2</span>
+              Chat V2
             </NavLink>
           )}
 
           {user && (
             <NavLink to={paths.users()} isActive={isUsers} size="sm">
               <Icons.Users />
-              <span className="ml-2">Users</span>
+              Users
             </NavLink>
           )}
 
           {isAdmin && (
             <NavLink to={paths.analytics()} isActive={isAnalytics} size="sm">
               <Icons.Analytics />
-              <span className="ml-2">Analytics</span>
+              Analytics
             </NavLink>
           )}
         </nav>

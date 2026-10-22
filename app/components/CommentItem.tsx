@@ -26,7 +26,7 @@ export function CommentItem({ comment, postId, currentUserId }: CommentItemProps
 
   if (isEditing) {
     return (
-      <div className="py-4 border-b border-slate-100 last:border-0">
+      <div className="border-b border-border-subtle py-4 last:border-0">
         <CommentForm
           action={paths.postCommentEdit(postId, comment.id)}
           initialContent={comment.content}
@@ -40,22 +40,22 @@ export function CommentItem({ comment, postId, currentUserId }: CommentItemProps
   }
 
   return (
-    <div className="py-4 border-b border-slate-100 last:border-0">
+    <div className="border-b border-border-subtle py-4 last:border-0">
       <div className="flex items-start justify-between">
-        <div className="flex items-center space-x-3">
+        <div className="flex items-center gap-3">
           <img
-            className="h-8 w-8 rounded-full object-cover ring-2 ring-slate-100"
+            className="size-8 rounded-full object-cover ring-2 ring-border-subtle"
             src={comment.author.avatar?.url ?? avatarUrl(comment.author.id)}
             alt={comment.author.name}
           />
           <div>
-            <p className="text-sm font-bold text-slate-900">{comment.author.name}</p>
-            <p className="text-xs text-slate-400">{formatDate(comment.createdAt)}</p>
+            <p className="text-sm font-bold text-foreground">{comment.author.name}</p>
+            <p className="text-xs text-foreground-faint">{formatDate(comment.createdAt)}</p>
           </div>
         </div>
 
         {isOwnComment && (
-          <div className="flex items-center space-x-1">
+          <div className="flex items-center gap-1">
             <Button type="button" variant="ghost" size="sm" onClick={() => setIsEditing(true)}>
               <Icons.Edit />
               Edit
@@ -77,8 +77,8 @@ export function CommentItem({ comment, postId, currentUserId }: CommentItemProps
         <StarRating value={comment.rating} readOnly />
       </div>
 
-      <p className="text-sm text-slate-600 mt-2 whitespace-pre-line">{comment.content}</p>
-      {deleteError && <p className="text-xs text-red-600 mt-1">{deleteError}</p>}
+      <p className="mt-2 text-sm whitespace-pre-line text-foreground-muted">{comment.content}</p>
+      {deleteError && <p className="mt-1 text-xs text-danger">{deleteError}</p>}
 
       <ConfirmDialog
         open={confirmOpen}

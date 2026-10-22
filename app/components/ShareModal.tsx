@@ -56,22 +56,22 @@ export function ShareModal({ postId, postSlug, postTitle, open, onClose }: Share
       <button
         type="button"
         onClick={onClose}
-        className="absolute top-4 right-4 text-slate-400 hover:text-slate-600"
+        className="absolute top-4 right-4 text-foreground-faint hover:text-foreground-muted"
         title="Close"
       >
         <Icons.Close />
       </button>
 
-      <h3 id="share-modal-title" className="text-lg font-black text-slate-900">
+      <h3 id="share-modal-title" className="text-lg font-black text-foreground">
         Share This Post
       </h3>
-      <p className="text-xs text-slate-400 mt-0.5 truncate">&quot;{postTitle}&quot;</p>
+      <p className="mt-0.5 truncate text-xs text-foreground-faint">&quot;{postTitle}&quot;</p>
 
       <div className="mt-5 space-y-3">
         {fetcher.state !== 'idle' && !shareLinks && !errorMsg && (
-          <p className="text-sm text-slate-400">Loading share links…</p>
+          <p className="text-sm text-foreground-faint">Loading share links…</p>
         )}
-        {errorMsg && <p className="text-sm text-red-500">{errorMsg}</p>}
+        {errorMsg && <p className="text-sm text-danger-soft">{errorMsg}</p>}
 
         {shareLinks &&
           PLATFORMS.map(({ key, label, Icon }) => {
@@ -80,29 +80,29 @@ export function ShareModal({ postId, postSlug, postTitle, open, onClose }: Share
             return (
               <div
                 key={key}
-                className="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100 hover:border-blue-100 transition-colors"
+                className="flex items-center justify-between rounded-xl border border-border-subtle bg-surface-subtle p-3 transition-colors hover:border-brand-muted"
               >
-                <div className="flex items-center space-x-3">
+                <div className="flex items-center gap-3">
                   <Icon />
-                  <span className="text-sm font-bold text-slate-800">{label}</span>
+                  <span className="text-sm font-bold text-foreground-body">{label}</span>
                 </div>
-                <div className="flex items-center space-x-2">
+                <div className="flex items-center gap-2">
                   <a
                     href={url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-lg transition-colors"
+                    className="rounded-lg bg-brand px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-brand-strong"
                   >
                     Share Link
                   </a>
                   <button
                     type="button"
                     onClick={() => copy(url, key)}
-                    className="p-1.5 text-slate-500 hover:text-blue-600 hover:bg-white rounded-lg transition-all flex items-center"
+                    className="flex items-center rounded-lg p-1.5 text-foreground-subtle transition-all hover:bg-surface hover:text-brand"
                     title="Copy link"
                   >
                     <Icons.Copy />
-                    {copiedKey === key && <span className="text-[10px] font-bold text-blue-600 ml-0.5">Copied</span>}
+                    {copiedKey === key && <span className="ml-0.5 text-2xs font-bold text-brand">Copied</span>}
                   </button>
                 </div>
               </div>

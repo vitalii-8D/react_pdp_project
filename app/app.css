@@ -3,6 +3,94 @@
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif,
     "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+  /* Type scale. `--text-*` is the namespace that generates `text-*` font-size utilities; the
+     `--text-x--*` sub-properties let one class carry line-height, tracking and weight too.
+     Raw values on purpose: referencing var(--text-3xl) inside @theme isn't reliably resolved.
+     New names here must also be registered in app/lib/cn.ts for tailwind-merge. */
+  --text-2xs: 0.625rem;
+  --text-2xs--line-height: 1rem;
+
+  --text-display: 1.875rem; /* page titles */
+  --text-display--line-height: 2.25rem;
+  --text-display--letter-spacing: -0.025em;
+  --text-display--font-weight: 900;
+
+  --text-title: 1.5rem; /* card / section / auth titles */
+  --text-title--line-height: 2rem;
+  --text-title--letter-spacing: -0.025em;
+  --text-title--font-weight: 900;
+
+  --text-label: 0.875rem; /* form field labels */
+  --text-label--line-height: 1.25rem;
+  --text-label--font-weight: 600;
+}
+
+/* Semantic color tokens — components use these, never raw palette steps. Each one points at the
+   palette step the UI already used, so introducing them changed nothing visually.
+   Plain `@theme` (not `inline`) on purpose: utilities compile to `var(--color-surface)`, so a
+   future dark theme only has to redefine these variables. */
+@theme {
+  /* Neutral surfaces */
+  --color-background: var(--color-slate-50);
+  --color-surface: var(--color-white);
+  --color-surface-subtle: var(--color-slate-50);
+  --color-surface-muted: var(--color-slate-100);
+  --color-overlay: var(--color-slate-900);
+
+  /* Text, strongest to faintest */
+  --color-foreground: var(--color-slate-900);
+  --color-foreground-body: var(--color-slate-800);
+  --color-foreground-secondary: var(--color-slate-700);
+  --color-foreground-muted: var(--color-slate-600);
+  --color-foreground-subtle: var(--color-slate-500);
+  --color-foreground-faint: var(--color-slate-400);
+  --color-foreground-disabled: var(--color-slate-300);
+
+  /* Borders and dividers */
+  --color-border: var(--color-slate-200);
+  --color-border-subtle: var(--color-slate-100);
+  --color-border-strong: var(--color-slate-300);
+
+  /* Brand */
+  --color-brand: var(--color-blue-600);
+  --color-brand-strong: var(--color-blue-700);
+  --color-brand-ink: var(--color-blue-900);
+  --color-brand-subtle: var(--color-blue-50);
+  --color-brand-muted: var(--color-blue-100);
+  --color-brand-accent: var(--color-blue-200);
+  --color-focus-ring: var(--color-blue-500);
+
+  /* Status */
+  --color-danger: var(--color-red-600);
+  --color-danger-strong: var(--color-red-700);
+  --color-danger-soft: var(--color-red-500);
+  --color-danger-subtle: var(--color-red-50);
+  --color-danger-muted: var(--color-red-100);
+
+  --color-success: var(--color-green-700);
+  --color-success-soft: var(--color-green-500);
+  --color-success-subtle: var(--color-green-50);
+  --color-success-muted: var(--color-green-100);
+
+  --color-warning: var(--color-yellow-700);
+  --color-warning-subtle: var(--color-yellow-50);
+  --color-warning-muted: var(--color-yellow-100);
+
+  --color-rating: var(--color-yellow-400);
+
+  /* Admin broadcast messages */
+  --color-announcement: var(--color-amber-900);
+  --color-announcement-subtle: var(--color-amber-50);
+  --color-announcement-accent: var(--color-amber-200);
+  --color-announcement-ring: var(--color-amber-500);
+
+  /* Third-party brand colors (share buttons) */
+  --color-facebook: #1877f2;
+  --color-twitter: #1da1f2;
+  --color-linkedin: #0a66c2;
+  --color-whatsapp: #25d366;
+  --color-telegram: #24a1de;
 }
 
 /* Lets the browser skip layout/paint for off-screen items in long, growing lists. */
@@ -16,7 +104,6 @@
   contain-intrinsic-block-size: auto 72px;
 }
 
-html,
 body {
-  @apply bg-slate-50;
+  background-color: var(--color-background);
 }

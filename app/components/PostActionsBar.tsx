@@ -64,8 +64,8 @@ export function PostActionsBar({
     (deleteFetcher.state === 'idle' ? deleteFetcher.data?.error : undefined);
 
   return (
-    <div className="pt-4 border-t border-slate-100">
-      {error && <p className="text-sm text-red-600 mb-3">{error}</p>}
+    <div className="border-t border-border-subtle pt-4">
+      {error && <p className="mb-3 text-sm text-danger">{error}</p>}
       <div className="flex items-center justify-between">
         <Button type="button" variant="chip" size="sm" onClick={() => setShareOpen(true)}>
           <Icons.Share />
@@ -73,9 +73,9 @@ export function PostActionsBar({
         </Button>
 
         {isOwner && (
-          <div className="flex items-center space-x-2">
+          <div className="flex items-center gap-2">
             {isPendingPayment && (
-              <span className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-yellow-50 text-yellow-700 border border-yellow-100">
+              <span className="rounded-lg border border-warning-muted bg-warning-subtle px-3 py-1.5 text-xs font-semibold text-warning">
                 Payment Pending
               </span>
             )}

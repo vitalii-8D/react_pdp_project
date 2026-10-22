@@ -12,6 +12,8 @@ import { AuthLayout } from '../../components/AuthLayout';
 import { TextField } from '../../components/TextField';
 import { Button } from '../../components/Button';
 import { cardClassName } from '../../components/Card';
+import { ErrorMessage } from '../../components/PageStatus';
+import { cn } from '../../lib/cn';
 
 export async function loader({ request }: Route.LoaderArgs) {
   const { user } = await getOptionalUser(request);
@@ -68,19 +70,15 @@ export default function Register({ actionData }: Route.ComponentProps) {
       switchPrompt={
         <>
           Already have an account?{' '}
-          <Link to={paths.login(from)} className="text-blue-600 font-semibold hover:underline">
+          <Link to={paths.login(from)} className="font-semibold text-brand hover:underline">
             Sign in
           </Link>
         </>
       }
     >
-      <Form method="post" className={`${cardClassName} p-6 space-y-4`}>
+      <Form method="post" className={cn(cardClassName, 'space-y-4 p-6')}>
         <input type="hidden" name={AuthFormField.From} value={from} />
-        {actionData?.error && (
-          <p className="text-sm text-red-600 bg-red-50 border border-red-100 rounded-xl px-4 py-3">
-            {actionData.error}
-          </p>
-        )}
+        {actionData?.error && <ErrorMessage message={actionData.error} />}
         <TextField id="name" label="Name" name={AuthFormField.Name} type="text" required autoComplete="name" />
         <TextField id="email" label="Email" name={AuthFormField.Email} type="email" required autoComplete="email" />
         <TextField
@@ -94,7 +92,7 @@ export default function Register({ actionData }: Route.ComponentProps) {
         <TextField
           id="age"
           label="Age"
-          labelSuffix={<span className="text-slate-400 font-normal">(optional)</span>}
+          labelSuffix={<span className="font-normal text-foreground-faint">(optional)</span>}
           name={AuthFormField.Age}
           type="number"
           min={0}

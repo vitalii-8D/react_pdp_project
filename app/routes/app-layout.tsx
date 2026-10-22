@@ -16,9 +16,9 @@ export async function loader({ context }: Route.LoaderArgs) {
 
 export default function AppLayout({ loaderData }: Route.ComponentProps) {
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50">
+    <div className="flex min-h-screen flex-col bg-surface-subtle">
       <Header user={loaderData.user} />
-      <main className="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main className="mx-auto w-full max-w-5xl grow px-4 py-8 sm:px-6 lg:px-8">
         <Outlet />
       </main>
       <Footer />
@@ -38,12 +38,12 @@ export function ErrorBoundary({ error, loaderData }: Route.ErrorBoundaryProps) {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50">
+    <div className="flex min-h-screen flex-col bg-surface-subtle">
       <Header user={loaderData?.user} />
-      <main className="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="max-w-xl mx-auto text-center py-16">
-          <h1 className="text-2xl font-black tracking-tight text-slate-900">{message}</h1>
-          <p className="text-slate-500 mt-2">{details}</p>
+      <main className="mx-auto w-full max-w-5xl grow px-4 py-8 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-xl py-16 text-center">
+          <h1 className="text-title text-foreground">{message}</h1>
+          <p className="mt-2 text-foreground-subtle">{details}</p>
         </div>
       </main>
       <Footer />

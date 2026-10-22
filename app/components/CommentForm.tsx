@@ -4,7 +4,10 @@ import { useFetcher } from 'react-router';
 import { CommentFormField } from '../enums/comment-form-field.enum';
 import { StarRating } from './StarRating';
 import { Button } from './Button';
+import { cn } from '../lib/cn';
 import { cardClassName } from './Card';
+import { Textarea } from './Input';
+import { ErrorMessage } from './PageStatus';
 
 interface CommentFormProps {
   action: string;
@@ -49,27 +52,26 @@ export function CommentForm({
   const error = fetcher.data?.error;
 
   return (
-    <fetcher.Form method="post" action={action} className={`${cardClassName} p-4 space-y-3`}>
-      {error && <p className="text-sm text-red-600 bg-red-50 border border-red-100 rounded-xl px-4 py-3">{error}</p>}
+    <fetcher.Form method="post" action={action} className={cn(cardClassName, 'space-y-3 p-4')}>
+      {error && <ErrorMessage message={error} />}
 
-      <textarea
+      <Textarea
         name={CommentFormField.Content}
         required
         rows={3}
         value={content}
         onChange={(event) => setContent(event.target.value)}
         placeholder="Share your thoughts..."
-        className="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
       />
 
-      <div className="flex items-center justify-between flex-wrap gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <StarRating value={rating} onChange={setRating} />
           <input type="hidden" name={CommentFormField.Rating} value={rating || ''} />
-          <p className="text-xs text-slate-400 mt-1">Select a rating (required)</p>
+          <p className="mt-1 text-xs text-foreground-faint">Select a rating (required)</p>
         </div>
 
-        <div className="flex items-center space-x-2">
+        <div className="flex items-center gap-2">
           {onCancel && (
             <Button type="button" variant="secondary" size="sm" onClick={onCancel}>
               Cancel

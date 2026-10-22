@@ -1,22 +1,28 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import type { ComponentProps } from 'react';
 
+import { cn } from '../lib/cn';
+
 export const buttonStyles = cva(
-  'inline-flex items-center justify-center font-semibold transition-all active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed',
+  [
+    'inline-flex items-center justify-center font-semibold transition-all',
+    'outline-hidden focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2',
+    'active:scale-98 disabled:cursor-not-allowed disabled:opacity-60',
+  ],
   {
     variants: {
       variant: {
-        primary: 'bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-100 hover:shadow-lg',
-        secondary: 'text-slate-600 hover:bg-slate-50',
-        ghost: 'text-slate-600 hover:text-blue-600 hover:bg-slate-50',
-        chip: 'bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-100 hover:border-blue-200',
-        danger: 'text-red-500 hover:text-red-700 hover:bg-red-50',
-        'danger-solid': 'bg-red-500 hover:bg-red-600 text-white',
+        primary: 'bg-brand text-white shadow-md shadow-brand-muted hover:bg-brand-strong hover:shadow-lg',
+        secondary: 'text-foreground-muted hover:bg-surface-subtle',
+        ghost: 'text-foreground-muted hover:bg-surface-subtle hover:text-brand',
+        chip: 'border border-brand-muted bg-brand-subtle text-brand-strong hover:border-brand-accent hover:bg-brand-muted',
+        danger: 'text-danger-soft hover:bg-danger-subtle hover:text-danger-strong',
+        'danger-solid': 'bg-danger-soft text-white hover:bg-danger',
       },
       size: {
-        sm: 'px-3 py-1.5 text-xs rounded-lg',
-        md: 'px-4 py-2 text-sm rounded-xl',
-        lg: 'px-5 py-2.5 text-sm rounded-xl',
+        sm: 'rounded-lg px-3 py-1.5 text-xs',
+        md: 'rounded-xl px-4 py-2 text-sm',
+        lg: 'rounded-xl px-5 py-2.5 text-sm',
       },
     },
     defaultVariants: { variant: 'primary', size: 'md' },
@@ -26,5 +32,5 @@ export const buttonStyles = cva(
 interface ButtonProps extends ComponentProps<'button'>, VariantProps<typeof buttonStyles> {}
 
 export function Button({ variant, size, className, ...props }: ButtonProps) {
-  return <button className={buttonStyles({ variant, size, className })} {...props} />;
+  return <button className={cn(buttonStyles({ variant, size }), className)} {...props} />;
 }

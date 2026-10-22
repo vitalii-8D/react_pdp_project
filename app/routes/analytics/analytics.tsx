@@ -21,6 +21,7 @@ import { UserRole } from '../../enums/user-role.enum';
 import { CommentPeriodGranularity } from '../../enums/comment-period-granularity.enum';
 import { paths } from '../../lib/paths';
 import { Card } from '../../components/Card';
+import { PageHeader } from '../../components/PageHeader';
 
 // Validated reference palette (see dataviz skill) — sequential blue for magnitude,
 // blue/red as the diverging pair, status green/muted-gray for the binary online state.
@@ -55,8 +56,8 @@ export async function loader({ request, context }: Route.LoaderArgs) {
 function StatTile({ label, value }: { label: string; value: string | number }) {
   return (
     <Card className="p-5">
-      <p className="text-xs font-semibold text-slate-400 uppercase tracking-wide">{label}</p>
-      <p className="text-3xl font-black text-slate-900 mt-1">{value}</p>
+      <p className="text-xs font-semibold tracking-wide text-foreground-faint uppercase">{label}</p>
+      <p className="mt-1 text-3xl font-black text-foreground">{value}</p>
     </Card>
   );
 }
@@ -64,8 +65,8 @@ function StatTile({ label, value }: { label: string; value: string | number }) {
 function Section({ title, description, children }: { title: string; description?: string; children: React.ReactNode }) {
   return (
     <Card className="p-5 sm:p-6">
-      <h2 className="text-lg font-bold text-slate-900">{title}</h2>
-      {description && <p className="text-sm text-slate-400 mt-0.5">{description}</p>}
+      <h2 className="text-lg font-bold text-foreground">{title}</h2>
+      {description && <p className="mt-0.5 text-sm text-foreground-faint">{description}</p>}
       <div className="mt-4">{children}</div>
     </Card>
   );
@@ -94,10 +95,10 @@ export default function Analytics({ loaderData }: Route.ComponentProps) {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-black tracking-tight text-slate-900">Analytics</h1>
-        <p className="text-slate-500 mt-1">Admin-only dashboard — user growth, engagement, and comment sentiment.</p>
-      </div>
+      <PageHeader
+        title="Analytics"
+        description="Admin-only dashboard — user growth, engagement, and comment sentiment."
+      />
 
       <div className="grid gap-4 sm:grid-cols-3">
         <StatTile label="Total users" value={totalUsers} />
@@ -149,26 +150,26 @@ export default function Analytics({ loaderData }: Route.ComponentProps) {
               <Bar dataKey="count" name="Users" fill={SEQUENTIAL_BLUE} radius={[0, 4, 4, 0]} />
             </BarChart>
           </ResponsiveContainer>
-          <p className="text-xs text-slate-400 mt-2">
+          <p className="mt-2 text-xs text-foreground-faint">
             Map view not available — showing user counts per city. Full location list below.
           </p>
           <div className="mt-3 max-h-48 overflow-y-auto">
             <table className="w-full text-xs">
               <thead>
-                <tr className="text-left text-slate-400">
-                  <th className="font-semibold pb-1">Geohash</th>
-                  <th className="font-semibold pb-1">Lat</th>
-                  <th className="font-semibold pb-1">Lon</th>
-                  <th className="font-semibold pb-1">Count</th>
+                <tr className="text-left text-foreground-faint">
+                  <th className="pb-1 font-semibold">Geohash</th>
+                  <th className="pb-1 font-semibold">Lat</th>
+                  <th className="pb-1 font-semibold">Lon</th>
+                  <th className="pb-1 font-semibold">Count</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-border-subtle">
                 {dashboard.geoClusters.map((cluster) => (
                   <tr key={cluster.geohash}>
-                    <td className="py-1 text-slate-600">{cluster.geohash}</td>
-                    <td className="py-1 text-slate-600">{cluster.latitude.toFixed(2)}</td>
-                    <td className="py-1 text-slate-600">{cluster.longitude.toFixed(2)}</td>
-                    <td className="py-1 text-slate-600">{cluster.count}</td>
+                    <td className="py-1 text-foreground-muted">{cluster.geohash}</td>
+                    <td className="py-1 text-foreground-muted">{cluster.latitude.toFixed(2)}</td>
+                    <td className="py-1 text-foreground-muted">{cluster.longitude.toFixed(2)}</td>
+                    <td className="py-1 text-foreground-muted">{cluster.count}</td>
                   </tr>
                 ))}
               </tbody>
@@ -233,18 +234,18 @@ export default function Analytics({ loaderData }: Route.ComponentProps) {
         <Section title="Top-rated posts" description="Highest average rating, min. one comment">
           <table className="w-full text-sm">
             <thead>
-              <tr className="text-left text-slate-400 text-xs">
-                <th className="font-semibold pb-2">Post</th>
-                <th className="font-semibold pb-2 text-right">Avg rating</th>
-                <th className="font-semibold pb-2 text-right">Ratings</th>
+              <tr className="text-left text-xs text-foreground-faint">
+                <th className="pb-2 font-semibold">Post</th>
+                <th className="pb-2 text-right font-semibold">Avg rating</th>
+                <th className="pb-2 text-right font-semibold">Ratings</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-border-subtle">
               {dashboard.topRatedPosts.map((post) => (
                 <tr key={post.postId}>
-                  <td className="py-2 text-slate-800 truncate max-w-[16rem]">{post.postTitle}</td>
-                  <td className="py-2 text-right text-slate-600">{post.averageRating.toFixed(1)} ★</td>
-                  <td className="py-2 text-right text-slate-600">{post.ratingCount}</td>
+                  <td className="max-w-64 truncate py-2 text-foreground-body">{post.postTitle}</td>
+                  <td className="py-2 text-right text-foreground-muted">{post.averageRating.toFixed(1)} ★</td>
+                  <td className="py-2 text-right text-foreground-muted">{post.ratingCount}</td>
                 </tr>
               ))}
             </tbody>
@@ -254,16 +255,16 @@ export default function Analytics({ loaderData }: Route.ComponentProps) {
         <Section title="Most-commented posts" description="Comment count leaderboard">
           <table className="w-full text-sm">
             <thead>
-              <tr className="text-left text-slate-400 text-xs">
-                <th className="font-semibold pb-2">Post</th>
-                <th className="font-semibold pb-2 text-right">Comments</th>
+              <tr className="text-left text-xs text-foreground-faint">
+                <th className="pb-2 font-semibold">Post</th>
+                <th className="pb-2 text-right font-semibold">Comments</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-border-subtle">
               {commentsPerPost.slice(0, 10).map((row) => (
                 <tr key={row.postId}>
-                  <td className="py-2 text-slate-800 truncate max-w-[20rem]">{row.postTitle}</td>
-                  <td className="py-2 text-right text-slate-600">{row.count}</td>
+                  <td className="max-w-80 truncate py-2 text-foreground-body">{row.postTitle}</td>
+                  <td className="py-2 text-right text-foreground-muted">{row.count}</td>
                 </tr>
               ))}
             </tbody>
@@ -273,16 +274,16 @@ export default function Analytics({ loaderData }: Route.ComponentProps) {
         <Section title="Most active commenters" description="Comment count per user">
           <table className="w-full text-sm">
             <thead>
-              <tr className="text-left text-slate-400 text-xs">
-                <th className="font-semibold pb-2">User</th>
-                <th className="font-semibold pb-2 text-right">Comments</th>
+              <tr className="text-left text-xs text-foreground-faint">
+                <th className="pb-2 font-semibold">User</th>
+                <th className="pb-2 text-right font-semibold">Comments</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-border-subtle">
               {commentsPerUser.slice(0, 10).map((row) => (
                 <tr key={row.userId}>
-                  <td className="py-2 text-slate-800">{row.userName}</td>
-                  <td className="py-2 text-right text-slate-600">{row.count}</td>
+                  <td className="py-2 text-foreground-body">{row.userName}</td>
+                  <td className="py-2 text-right text-foreground-muted">{row.count}</td>
                 </tr>
               ))}
             </tbody>
@@ -298,13 +299,13 @@ export default function Analytics({ loaderData }: Route.ComponentProps) {
 
               return (
                 <div key={row.userId}>
-                  <div className="flex justify-between text-xs text-slate-500 mb-0.5">
+                  <div className="mb-0.5 flex justify-between text-xs text-foreground-subtle">
                     <span>{row.userName}</span>
                     <span>
                       {row.positiveCount} positive / {row.criticalCount} critical
                     </span>
                   </div>
-                  <div className="flex h-2 rounded-full overflow-hidden bg-slate-100">
+                  <div className="flex h-2 overflow-hidden rounded-full bg-surface-muted">
                     <div style={{ width: `${criticalPct}%`, backgroundColor: DIVERGING_RED }} />
                     <div style={{ width: `${positivePct}%`, backgroundColor: DIVERGING_BLUE }} />
                   </div>
@@ -320,22 +321,24 @@ export default function Analytics({ loaderData }: Route.ComponentProps) {
         description="Words that show up disproportionately in low-rated (≤2 star) comments"
       >
         {dashboard.negativeCommentTerms.length === 0 ? (
-          <p className="text-sm text-slate-400">Not enough low-rated comments yet to surface significant terms.</p>
+          <p className="text-sm text-foreground-faint">
+            Not enough low-rated comments yet to surface significant terms.
+          </p>
         ) : (
           <table className="w-full text-sm">
             <thead>
-              <tr className="text-left text-slate-400 text-xs">
-                <th className="font-semibold pb-2">Term</th>
-                <th className="font-semibold pb-2 text-right">Score</th>
-                <th className="font-semibold pb-2 text-right">Occurrences</th>
+              <tr className="text-left text-xs text-foreground-faint">
+                <th className="pb-2 font-semibold">Term</th>
+                <th className="pb-2 text-right font-semibold">Score</th>
+                <th className="pb-2 text-right font-semibold">Occurrences</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-border-subtle">
               {dashboard.negativeCommentTerms.map((row) => (
                 <tr key={row.term}>
-                  <td className="py-2 text-slate-800">{row.term}</td>
-                  <td className="py-2 text-right text-slate-600">{row.score.toFixed(2)}</td>
-                  <td className="py-2 text-right text-slate-600">{row.docCount}</td>
+                  <td className="py-2 text-foreground-body">{row.term}</td>
+                  <td className="py-2 text-right text-foreground-muted">{row.score.toFixed(2)}</td>
+                  <td className="py-2 text-right text-foreground-muted">{row.docCount}</td>
                 </tr>
               ))}
             </tbody>

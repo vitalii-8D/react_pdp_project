@@ -1,8 +1,9 @@
-import clsx from 'clsx';
 import type { ComponentProps } from 'react';
 
-export const cardClassName = 'bg-white rounded-2xl border border-slate-200 shadow-sm';
+import { cn } from '../lib/cn';
+
+export const cardClassName = 'bg-surface rounded-2xl border border-border shadow-sm';
 
 export function Card({ className, ...props }: ComponentProps<'div'>) {
-  return <div className={clsx(cardClassName, className)} {...props} />;
+  return <div className={cn(cardClassName, className)} {...props} />;
 }

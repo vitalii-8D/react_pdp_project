@@ -8,6 +8,9 @@ import { errorMessage } from '../../lib/graphql-client.server';
 import { avatarUrl } from '../../lib/images';
 import { paths } from '../../lib/paths';
 import { Card } from '../../components/Card';
+import { EmptyState } from '../../components/EmptyState';
+import { FieldLabel, Select } from '../../components/Input';
+import { PageHeader } from '../../components/PageHeader';
 import { TextField } from '../../components/TextField';
 import { buttonStyles } from '../../components/Button';
 import { ErrorMessage } from '../../components/PageStatus';
@@ -129,22 +132,19 @@ export default function Users({ loaderData }: Route.ComponentProps) {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-black tracking-tight text-slate-900">Users</h1>
-        <p className="text-slate-500 mt-1">Find people in the community, near you or anywhere.</p>
-      </div>
+      <PageHeader title="Users" description="Find people in the community, near you or anywhere." />
 
       <Card className="p-5 sm:p-6">
         <Form
           method="get"
-          className="flex flex-col sm:flex-row gap-3 sm:items-end"
+          className="flex flex-col gap-3 sm:flex-row sm:items-end"
           onSubmit={(event) => {
             if (isSearchDisabled) {
               event.preventDefault();
             }
           }}
         >
-          <div className="flex-grow">
+          <div className="grow">
             <TextField
               id="q"
               label="Search"
@@ -156,31 +156,23 @@ export default function Users({ loaderData }: Route.ComponentProps) {
             />
           </div>
           <div className="w-full sm:w-56">
-            <label htmlFor="radiusKm" className="block text-sm font-semibold text-slate-700 mb-1.5">
-              Near me
-            </label>
-            <select
-              id="radiusKm"
-              name="radiusKm"
-              defaultValue={filters.radiusKm}
-              disabled={!hasLocation}
-              className="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent disabled:opacity-60"
-            >
+            <FieldLabel htmlFor="radiusKm">Near me</FieldLabel>
+            <Select id="radiusKm" name="radiusKm" defaultValue={filters.radiusKm} disabled={!hasLocation}>
               {RADIUS_OPTIONS.map((option) => (
                 <option key={option.value} value={option.value}>
                   {option.label}
                 </option>
               ))}
-            </select>
+            </Select>
           </div>
           <button type="submit" disabled={isSearchDisabled} className={buttonStyles()}>
             Search
           </button>
         </Form>
-        <p className="text-xs text-slate-400 mt-3">Type at least 3 characters to search.</p>
+        <p className="mt-3 text-xs text-foreground-faint">Type at least 3 characters to search.</p>
         {!hasLocation && (
-          <p className="text-xs text-slate-400 mt-1">
-            <Link to={paths.profileEdit()} className="text-blue-600 hover:underline">
+          <p className="mt-1 text-xs text-foreground-faint">
+            <Link to={paths.profileEdit()} className="text-brand hover:underline">
               Add your location in your profile
             </Link>{' '}
             to search for people nearby.
@@ -191,32 +183,28 @@ export default function Users({ loaderData }: Route.ComponentProps) {
       {error ? (
         <ErrorMessage message={error} />
       ) : items.length === 0 ? (
-        <Card className="p-12 text-center">
-          <p className="text-slate-400 text-lg">
-            {isQueryTooShort ? 'Type at least 3 characters to search.' : 'No users found.'}
-          </p>
-        </Card>
+        <EmptyState title={isQueryTooShort ? 'Type at least 3 characters to search.' : 'No users found.'} />
       ) : (
         <div className="grid gap-4 sm:grid-cols-2">
           {items.map((user) => (
-            <Card key={user.id} className="cv-auto-sm p-5 flex items-center space-x-4">
+            <Card key={user.id} className="flex items-center gap-4 p-5 cv-auto-sm">
               <div className="relative shrink-0">
                 <img
-                  className="h-12 w-12 rounded-full object-cover ring-2 ring-slate-100"
+                  className="size-12 rounded-full object-cover ring-2 ring-border-subtle"
                   src={user.avatar?.url ?? avatarUrl(user.id)}
                   alt={user.name}
                 />
                 {user.isOnline && (
                   <span
                     title="Online"
-                    className="absolute bottom-0 right-0 h-3 w-3 rounded-full bg-green-500 ring-2 ring-white"
+                    className="absolute right-0 bottom-0 size-3 rounded-full bg-success-soft ring-2 ring-surface"
                   />
                 )}
               </div>
               <div className="min-w-0">
-                <p className="text-sm font-bold text-slate-900 truncate">{user.name}</p>
-                <p className="text-xs text-slate-400 truncate">{user.email}</p>
-                {user.city && <p className="text-xs text-slate-400 truncate">{user.city}</p>}
+                <p className="truncate text-sm font-bold text-foreground">{user.name}</p>
+                <p className="truncate text-xs text-foreground-faint">{user.email}</p>
+                {user.city && <p className="truncate text-xs text-foreground-faint">{user.city}</p>}
               </div>
             </Card>
           ))}
@@ -225,7 +213,7 @@ export default function Users({ loaderData }: Route.ComponentProps) {
 
       {loadMoreError && <ErrorMessage message={loadMoreError} />}
       <div ref={sentinelRef} />
-      {fetcher.state !== 'idle' && <p className="text-center text-sm text-slate-400 py-2">Loading more…</p>}
+      {fetcher.state !== 'idle' && <p className="py-2 text-center text-sm text-foreground-faint">Loading more…</p>}
     </div>
   );
 }

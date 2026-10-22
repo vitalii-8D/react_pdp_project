@@ -6,7 +6,9 @@ import { myTransactionsQuery } from '../../lib/graphql/payments.server';
 import { avatarUrl } from '../../lib/images';
 import { paths } from '../../lib/paths';
 import { Icons } from '../../components/Icons';
+import { Badge, type BadgeTone } from '../../components/Badge';
 import { Card } from '../../components/Card';
+import { cn } from '../../lib/cn';
 import { Button, buttonStyles } from '../../components/Button';
 import { PaymentTransactionStatus } from '../../enums/payment-status.enum';
 import type { PaymentTransactionEntity } from '../../lib/types';
@@ -18,11 +20,11 @@ export async function loader({ request, context }: Route.LoaderArgs) {
   return { user, transactions };
 }
 
-const STATUS_BADGE: Record<PaymentTransactionStatus, string> = {
-  [PaymentTransactionStatus.Succeeded]: 'bg-green-50 text-green-700 border-green-100',
-  [PaymentTransactionStatus.Pending]: 'bg-yellow-50 text-yellow-700 border-yellow-100',
-  [PaymentTransactionStatus.Failed]: 'bg-red-50 text-red-700 border-red-100',
-  [PaymentTransactionStatus.Refunded]: 'bg-slate-50 text-slate-500 border-slate-200',
+const STATUS_TONE: Record<PaymentTransactionStatus, BadgeTone> = {
+  [PaymentTransactionStatus.Succeeded]: 'success',
+  [PaymentTransactionStatus.Pending]: 'warning',
+  [PaymentTransactionStatus.Failed]: 'danger',
+  [PaymentTransactionStatus.Refunded]: 'neutral',
 };
 
 const STATUS_LABEL: Record<PaymentTransactionStatus, string> = {
@@ -42,24 +44,20 @@ function TransactionRow({ transaction }: { transaction: PaymentTransactionEntity
   const canRefund = transaction.status === PaymentTransactionStatus.Succeeded;
 
   return (
-    <div className="flex items-center justify-between gap-4 py-3 border-b border-slate-100 last:border-0">
-      <div className="text-left min-w-0">
-        <p className="text-sm font-semibold text-slate-800 truncate">{transaction.post.title}</p>
-        <p className="text-xs text-slate-400 mt-0.5">{new Date(transaction.createdAt).toLocaleDateString()}</p>
+    <div className="flex items-center justify-between gap-4 border-b border-border-subtle py-3 last:border-0">
+      <div className="min-w-0 text-left">
+        <p className="truncate text-sm font-semibold text-foreground-body">{transaction.post.title}</p>
+        <p className="mt-0.5 text-xs text-foreground-faint">{new Date(transaction.createdAt).toLocaleDateString()}</p>
         {transaction.status === PaymentTransactionStatus.Failed && transaction.failureReason && (
-          <p className="text-xs text-red-500 mt-0.5">{transaction.failureReason}</p>
+          <p className="mt-0.5 text-xs text-danger-soft">{transaction.failureReason}</p>
         )}
-        {refundError && <p className="text-xs text-red-500 mt-0.5">{refundError}</p>}
+        {refundError && <p className="mt-0.5 text-xs text-danger-soft">{refundError}</p>}
       </div>
-      <div className="flex items-center gap-3 shrink-0">
-        <span className="text-sm font-bold text-slate-800">
+      <div className="flex shrink-0 items-center gap-3">
+        <span className="text-sm font-bold text-foreground-body">
           {formatAmount(transaction.amount, transaction.currency)}
         </span>
-        <span
-          className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold border ${STATUS_BADGE[transaction.status]}`}
-        >
-          {STATUS_LABEL[transaction.status]}
-        </span>
+        <Badge tone={STATUS_TONE[transaction.status]}>{STATUS_LABEL[transaction.status]}</Badge>
         {canRefund && (
           <Button
             type="button"
@@ -87,32 +85,32 @@ export default function Profile({ loaderData }: Route.ComponentProps) {
         <img
           src={user.avatar?.url ?? avatarUrl(user.id)}
           alt={user.name}
-          className="h-24 w-24 rounded-full object-cover mx-auto ring-4 ring-blue-50"
+          className="mx-auto size-24 rounded-full object-cover ring-4 ring-brand-subtle"
         />
-        <h1 className="text-2xl font-black text-slate-900 mt-4">{user.name}</h1>
-        <p className="text-slate-500">{user.email}</p>
+        <h1 className="mt-4 text-title text-foreground">{user.name}</h1>
+        <p className="text-foreground-subtle">{user.email}</p>
 
         <dl className="mt-6 grid grid-cols-2 gap-4 text-left">
-          <div className="bg-slate-50 rounded-xl p-4">
-            <dt className="text-xs font-semibold text-slate-400 uppercase">Age</dt>
-            <dd className="text-sm font-bold text-slate-800 mt-1">{user.age ?? '—'}</dd>
+          <div className="rounded-xl bg-surface-subtle p-4">
+            <dt className="text-xs font-semibold text-foreground-faint uppercase">Age</dt>
+            <dd className="mt-1 text-sm font-bold text-foreground-body">{user.age ?? '—'}</dd>
           </div>
-          <div className="bg-slate-50 rounded-xl p-4">
-            <dt className="text-xs font-semibold text-slate-400 uppercase">Role</dt>
-            <dd className="text-sm font-bold text-slate-800 mt-1 capitalize">{user.role.toLowerCase()}</dd>
+          <div className="rounded-xl bg-surface-subtle p-4">
+            <dt className="text-xs font-semibold text-foreground-faint uppercase">Role</dt>
+            <dd className="mt-1 text-sm font-bold text-foreground-body capitalize">{user.role.toLowerCase()}</dd>
           </div>
         </dl>
 
-        <Link to={paths.profileEdit()} className={buttonStyles({ size: 'lg', className: 'mt-6' })}>
+        <Link to={paths.profileEdit()} className={cn(buttonStyles({ size: 'lg' }), 'mt-6')}>
           <Icons.Edit />
           Edit Profile
         </Link>
       </Card>
 
       <Card className="p-8">
-        <h2 className="text-lg font-black text-slate-900 mb-4">Transactions</h2>
+        <h2 className="mb-4 text-lg font-black text-foreground">Transactions</h2>
         {transactions.length === 0 ? (
-          <p className="text-slate-400 text-sm">No payments yet.</p>
+          <p className="text-sm text-foreground-faint">No payments yet.</p>
         ) : (
           <div>
             {transactions.map((transaction) => (

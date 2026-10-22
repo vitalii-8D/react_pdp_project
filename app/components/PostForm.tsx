@@ -5,7 +5,10 @@ import { formatSlug } from '../lib/format-slug';
 import { PostFormField } from '../enums/post-form-field.enum';
 import { PostStatus } from '../enums/post-status.enum';
 import { UploadPurpose } from '../enums/upload-purpose.enum';
+import { cn } from '../lib/cn';
 import { cardClassName } from './Card';
+import { FieldLabel, fieldLabelClassName, Select, Textarea } from './Input';
+import { ErrorMessage } from './PageStatus';
 import { TextField } from './TextField';
 import { ImageUploadField } from './ImageUploadField';
 import { Button, buttonStyles } from './Button';
@@ -43,8 +46,8 @@ export function PostForm({ categories, defaultValues, error, pending, cancelTo, 
   const [imageUploading, setImageUploading] = useState(false);
 
   return (
-    <Form method="post" className={`${cardClassName} p-6 sm:p-8 space-y-5`}>
-      {error && <p className="text-sm text-red-600 bg-red-50 border border-red-100 rounded-xl px-4 py-3">{error}</p>}
+    <Form method="post" className={cn(cardClassName, 'space-y-5 p-6 sm:p-8')}>
+      {error && <ErrorMessage message={error} />}
 
       <TextField
         id="title"
@@ -69,17 +72,8 @@ export function PostForm({ categories, defaultValues, error, pending, cancelTo, 
       />
 
       <div>
-        <label htmlFor="content" className="block text-sm font-semibold text-slate-700 mb-1.5">
-          Content
-        </label>
-        <textarea
-          id="content"
-          name={PostFormField.Content}
-          required
-          rows={6}
-          defaultValue={defaultValues?.content}
-          className="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-        />
+        <FieldLabel htmlFor="content">Content</FieldLabel>
+        <Textarea id="content" name={PostFormField.Content} required rows={6} defaultValue={defaultValues?.content} />
       </div>
 
       <ImageUploadField
@@ -104,12 +98,12 @@ export function PostForm({ categories, defaultValues, error, pending, cancelTo, 
 
       {categories.length > 0 && (
         <div>
-          <span className="block text-sm font-semibold text-slate-700 mb-1.5">Categories</span>
+          <span className={fieldLabelClassName}>Categories</span>
           <div className="flex flex-wrap gap-2">
             {categories.map((category) => (
               <label
                 key={category.id}
-                className="flex items-center px-3 py-1.5 rounded-full border border-slate-200 text-sm text-slate-600 has-[:checked]:bg-blue-50 has-[:checked]:border-blue-200 has-[:checked]:text-blue-700 cursor-pointer transition-colors"
+                className="flex cursor-pointer items-center rounded-full border border-border px-3 py-1.5 text-sm text-foreground-muted transition-colors has-checked:border-brand-accent has-checked:bg-brand-subtle has-checked:text-brand-strong"
               >
                 <input
                   type="checkbox"
@@ -126,22 +120,15 @@ export function PostForm({ categories, defaultValues, error, pending, cancelTo, 
       )}
 
       <div>
-        <label htmlFor="status" className="block text-sm font-semibold text-slate-700 mb-1.5">
-          Status
-        </label>
-        <select
-          id="status"
-          name={PostFormField.Status}
-          defaultValue={defaultValues?.status ?? PostStatus.Draft}
-          className="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-        >
+        <FieldLabel htmlFor="status">Status</FieldLabel>
+        <Select id="status" name={PostFormField.Status} defaultValue={defaultValues?.status ?? PostStatus.Draft}>
           <option value={PostStatus.Draft}>Draft</option>
           <option value={PostStatus.Published}>Published</option>
           <option value={PostStatus.Archived}>Archived</option>
-        </select>
+        </Select>
       </div>
 
-      <div className="flex items-center justify-end space-x-3 pt-2">
+      <div className="flex items-center justify-end gap-3 pt-2">
         <Link to={cancelTo} className={buttonStyles({ variant: 'secondary' })}>
           Cancel
         </Link>

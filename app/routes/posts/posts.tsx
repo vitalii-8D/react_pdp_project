@@ -8,6 +8,9 @@ import { categoriesQuery } from '../../lib/graphql/categories.server';
 import { errorMessage } from '../../lib/graphql-client.server';
 import { PostCard } from '../../components/PostCard';
 import { Card } from '../../components/Card';
+import { EmptyState } from '../../components/EmptyState';
+import { FieldLabel, fieldLabelClassName, Select } from '../../components/Input';
+import { PageHeader } from '../../components/PageHeader';
 import { Button } from '../../components/Button';
 import { TextField } from '../../components/TextField';
 import { ErrorMessage } from '../../components/PageStatus';
@@ -138,10 +141,7 @@ export default function Posts({ loaderData }: Route.ComponentProps) {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-black tracking-tight text-slate-900">Community Posts</h1>
-        <p className="text-slate-500 mt-1">Explore what other creators have shared.</p>
-      </div>
+      <PageHeader title="Community Posts" description="Explore what other creators have shared." />
 
       <Card className="p-5 sm:p-6">
         <Form
@@ -154,8 +154,8 @@ export default function Posts({ loaderData }: Route.ComponentProps) {
           }}
         >
           <div className="space-y-1">
-            <div className="flex flex-col sm:flex-row gap-3">
-              <div className="flex-grow">
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <div className="grow">
                 <TextField
                   id="q"
                   label="Search"
@@ -172,43 +172,36 @@ export default function Posts({ loaderData }: Route.ComponentProps) {
                 </Button>
               </div>
             </div>
-            <p className="text-xs text-slate-400">Type at least 3 characters to search.</p>
+            <p className="text-xs text-foreground-faint">Type at least 3 characters to search.</p>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-3">
             <TextField id="from" label="From" name="from" type="date" defaultValue={filters.from} />
             <TextField id="to" label="To" name="to" type="date" defaultValue={filters.to} />
             <div>
-              <label htmlFor="maxReading" className="block text-sm font-semibold text-slate-700 mb-1.5">
-                Reading time
-              </label>
-              <select
-                id="maxReading"
-                name="maxReading"
-                defaultValue={filters.maxReading}
-                className="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-              >
+              <FieldLabel htmlFor="maxReading">Reading time</FieldLabel>
+              <Select id="maxReading" name="maxReading" defaultValue={filters.maxReading}>
                 {READING_TIME_BUCKETS.map((bucket) => (
                   <option key={bucket.value} value={bucket.value}>
                     {bucket.label}
                   </option>
                 ))}
-              </select>
+              </Select>
             </div>
           </div>
 
           {allCategories.length > 0 && (
             <div>
-              <p className="block text-sm font-semibold text-slate-700 mb-1.5">Categories</p>
+              <p className={fieldLabelClassName}>Categories</p>
               <div className="flex flex-wrap gap-3">
                 {allCategories.map((category) => (
-                  <label key={category.id} className="inline-flex items-center gap-1.5 text-sm text-slate-600">
+                  <label key={category.id} className="inline-flex items-center gap-1.5 text-sm text-foreground-muted">
                     <input
                       type="checkbox"
                       name="category"
                       value={category.name}
                       defaultChecked={selectedCategories.has(category.name)}
-                      className="rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+                      className="rounded border-border-strong text-brand focus:ring-focus-ring"
                     />
                     {category.name}
                   </label>
@@ -222,11 +215,7 @@ export default function Posts({ loaderData }: Route.ComponentProps) {
       {error ? (
         <ErrorMessage message={error} />
       ) : items.length === 0 ? (
-        <Card className="p-12 text-center">
-          <p className="text-slate-400 text-lg">
-            {isQueryTooShort ? 'Type at least 3 characters to search.' : 'No posts match your search.'}
-          </p>
-        </Card>
+        <EmptyState title={isQueryTooShort ? 'Type at least 3 characters to search.' : 'No posts match your search.'} />
       ) : (
         <div className="space-y-6">
           {items.map((post) => (
@@ -237,7 +226,7 @@ export default function Posts({ loaderData }: Route.ComponentProps) {
 
       {loadMoreError && <ErrorMessage message={loadMoreError} />}
       <div ref={sentinelRef} />
-      {fetcher.state !== 'idle' && <p className="text-center text-sm text-slate-400 py-2">Loading more…</p>}
+      {fetcher.state !== 'idle' && <p className="py-2 text-center text-sm text-foreground-faint">Loading more…</p>}
     </div>
   );
 }

@@ -1,4 +1,20 @@
-import clsx from 'clsx';
+import { cva } from 'class-variance-authority';
+
+import { cn } from '../lib/cn';
+
+const logoMarkStyles = cva(
+  'flex items-center justify-center rounded-xl bg-brand text-white shadow-md shadow-brand-muted',
+  {
+    variants: {
+      // The container and its icon scale together, so both sizes live in one variant.
+      size: {
+        sm: 'size-10 [&>svg]:size-6',
+        lg: 'size-12 [&>svg]:size-7',
+      },
+    },
+    defaultVariants: { size: 'sm' },
+  },
+);
 
 interface LogoMarkProps {
   size?: 'sm' | 'lg';
@@ -7,14 +23,8 @@ interface LogoMarkProps {
 
 export function LogoMark({ size = 'sm', className }: LogoMarkProps) {
   return (
-    <div
-      className={clsx(
-        'rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-md shadow-blue-100',
-        size === 'sm' ? 'h-10 w-10' : 'h-12 w-12',
-        className,
-      )}
-    >
-      <svg className={size === 'sm' ? 'w-6 h-6' : 'w-7 h-7'} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <div className={cn(logoMarkStyles({ size }), className)}>
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path
           strokeLinecap="round"
           strokeLinejoin="round"

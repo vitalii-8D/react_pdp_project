@@ -20,11 +20,11 @@ export function ConfirmDialog({
 }: ConfirmDialogProps) {
   return (
     <Modal open={open} onClose={onCancel} role="alertdialog" ariaLabelledBy="confirm-dialog-title">
-      <h3 id="confirm-dialog-title" className="text-lg font-bold text-slate-900">
+      <h3 id="confirm-dialog-title" className="text-lg font-bold text-foreground">
         {title}
       </h3>
-      <p className="text-sm text-slate-500 mt-2">{message}</p>
-      <div className="mt-6 flex justify-end space-x-3">
+      <p className="mt-2 text-sm text-foreground-subtle">{message}</p>
+      <div className="mt-6 flex justify-end gap-3">
         <Button type="button" variant="secondary" onClick={onCancel}>
           Cancel
         </Button>
