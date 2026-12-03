@@ -158,7 +158,7 @@ export function ChatWindowV2({
   }
 
   return (
-    <div className="flex h-full flex-col gap-4">
+    <div className="flex h-[calc(100dvh-var(--spacing-header)-12rem)] min-h-96 flex-col gap-4">
       <div className="flex shrink-0 items-center justify-between">
         <div>
           <h1 className="text-title text-foreground">{displayName}</h1>

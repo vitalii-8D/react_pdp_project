@@ -3,7 +3,7 @@ import { cva } from 'class-variance-authority';
 import { cn } from '../lib/cn';
 
 const logoMarkStyles = cva(
-  'flex items-center justify-center rounded-xl bg-brand text-white shadow-md shadow-brand-muted',
+  'flex items-center justify-center rounded-xl bg-brand-solid text-white shadow-md shadow-brand-muted',
   {
     variants: {
       // The container and its icon scale together, so both sizes live in one variant.

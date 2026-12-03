@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 
 const navLinkStyles = cva(
   [
-    'flex items-center gap-2 rounded-xl text-sm font-semibold transition-all',
+    'flex shrink-0 items-center gap-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all',
     'outline-hidden focus-visible:ring-2 focus-visible:ring-focus-ring',
   ],
   {

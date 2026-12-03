@@ -46,7 +46,7 @@ export function PostForm({ categories, defaultValues, error, pending, cancelTo, 
   const [imageUploading, setImageUploading] = useState(false);
 
   return (
-    <Form method="post" className={cn(cardClassName, 'space-y-5 p-6 sm:p-8')}>
+    <Form method="post" className={cn(cardClassName, 'space-y-5 p-card-lg')}>
       {error && <ErrorMessage message={error} />}
 
       <TextField

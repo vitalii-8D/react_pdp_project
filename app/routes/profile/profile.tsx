@@ -80,7 +80,7 @@ export default function Profile({ loaderData }: Route.ComponentProps) {
   const { user, transactions } = loaderData;
 
   return (
-    <div className="max-w-xl space-y-6">
+    <div className="max-w-xl space-y-section">
       <Card className="p-8 text-center">
         <img
           src={user.avatar?.url ?? avatarUrl(user.id)}

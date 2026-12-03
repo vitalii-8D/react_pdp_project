@@ -1,6 +1,18 @@
-import { isRouteErrorResponse, Links, Meta, Outlet, Scripts, ScrollRestoration } from 'react-router';
+import {
+  isRouteErrorResponse,
+  Links,
+  Meta,
+  Outlet,
+  Scripts,
+  ScrollRestoration,
+  type ShouldRevalidateFunctionArgs,
+} from 'react-router';
 
 import type { Route } from './+types/root';
+import { Theme } from './enums/theme.enum';
+import { useTheme } from './hooks/useTheme';
+import { paths } from './lib/paths';
+import { getTheme } from './lib/theme.server';
 import './app.css';
 
 export const links: Route.LinksFunction = () => [
@@ -16,12 +28,31 @@ export const links: Route.LinksFunction = () => [
   },
 ];
 
+// Reads only the cookie (no backend call), so it adds no waterfall to any request.
+export async function loader({ request }: Route.LoaderArgs) {
+  return { theme: await getTheme(request) };
+}
+
+// The theme toggle submits with defaultShouldRevalidate: false so page loaders (posts, analytics, ...)
+// are skipped; this root loader opts back in, which refreshes the cookie value it returns.
+export function shouldRevalidate({ formAction, defaultShouldRevalidate }: ShouldRevalidateFunctionArgs) {
+  if (formAction === paths.theme()) {
+    return true;
+  }
+
+  return defaultShouldRevalidate;
+}
+
 export function Layout({ children }: { children: React.ReactNode }) {
+  const theme = useTheme();
+
   return (
-    <html lang="en">
+    // System renders no class: CSS follows prefers-color-scheme, so first paint needs no script.
+    <html lang="en" className={theme === Theme.System ? undefined : theme}>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="color-scheme" content="light dark" />
         <Meta />
         <Links />
       </head>

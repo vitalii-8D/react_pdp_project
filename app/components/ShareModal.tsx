@@ -91,7 +91,7 @@ export function ShareModal({ postId, postSlug, postTitle, open, onClose }: Share
                     href={url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded-lg bg-brand px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-brand-strong"
+                    className="rounded-lg bg-brand-solid px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-brand-solid-strong"
                   >
                     Share Link
                   </a>

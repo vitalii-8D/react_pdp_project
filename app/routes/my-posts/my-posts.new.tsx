@@ -63,7 +63,7 @@ export default function NewPost({ loaderData, actionData }: Route.ComponentProps
   }, [checkoutUrl, stripePublishableKey]);
 
   return (
-    <div className="max-w-2xl space-y-6">
+    <div className="max-w-2xl space-y-section">
       <PageHeader title="Create Post" description="Share something new with the community." />
 
       <PostForm

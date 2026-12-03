@@ -16,7 +16,7 @@ export function AuthLayout({ heading, subtitle, from, switchPrompt, children }: 
   const backTo = safeRedirectPath(from);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-surface-subtle px-4 py-10">
+    <div className="flex min-h-dvh items-center justify-center bg-surface-subtle px-4 py-10">
       <div className="w-full max-w-sm">
         <div className="mb-8 text-center">
           <LogoMark size="lg" className="mx-auto mb-3" />

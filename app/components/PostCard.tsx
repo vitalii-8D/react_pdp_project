@@ -34,7 +34,7 @@ export const PostCard = memo(function PostCard({ post, currentUserId }: { post: 
   const showPaymentBadge = isOwner && post.paymentStatus !== PostPaymentStatus.NotRequired;
 
   return (
-    <Card className="p-6 transition-all duration-300 cv-auto hover:border-border-strong hover:shadow-md sm:p-8">
+    <Card className="p-card-lg transition-all duration-300 cv-auto hover:border-border-strong hover:shadow-md">
       <Link to={paths.postDetail(post.id, post.slug)} prefetch="intent" className="block">
         <div className="mb-4 flex items-start justify-between">
           <PostAuthorMeta
@@ -58,7 +58,7 @@ export const PostCard = memo(function PostCard({ post, currentUserId }: { post: 
           <img
             src={coverImage}
             alt={post.openGraphMetadata?.imageAlt ?? post.title}
-            className="mb-4 max-h-72 w-full rounded-xl object-cover"
+            className="mb-4 max-h-72 w-full rounded-xl object-cover dark:brightness-90"
           />
         )}
 

@@ -22,7 +22,7 @@ export default function MyPosts({ loaderData }: Route.ComponentProps) {
   const { posts, currentUserId } = loaderData;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-section">
       <PageHeader
         title="My Posts"
         description="Manage the posts you've written."
@@ -41,7 +41,7 @@ export default function MyPosts({ loaderData }: Route.ComponentProps) {
           </Link>
         </EmptyState>
       ) : (
-        <div className="space-y-6">
+        <div className="space-y-section">
           {posts.map((post) => (
             <PostCard key={post.id} post={post} currentUserId={currentUserId} />
           ))}

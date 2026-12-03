@@ -54,13 +54,13 @@ export function ChatRoomList({
   }, [actionData]);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-section">
       <PageHeader title={title} description={subtitle} />
 
       {rooms.length === 0 ? (
         <EmptyState title="No chat rooms yet." />
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {rooms.map((room) => (
             <Link key={room.id} to={roomPath(room.id)}>
               <Card className="h-full p-5 transition-all hover:border-brand-accent hover:shadow-md">

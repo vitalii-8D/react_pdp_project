@@ -6,6 +6,8 @@ import { extendTailwindMerge } from 'tailwind-merge';
 // and drop one of them.
 const twMerge = extendTailwindMerge({
   extend: {
+    // Custom `--spacing-*` tokens in app.css, so `cn('p-4', 'p-card')` resolves as a padding conflict.
+    theme: { spacing: ['gutter', 'card', 'card-lg', 'section', 'header'] },
     classGroups: {
       'font-size': [{ text: ['2xs', 'display', 'title', 'label'] }],
     },

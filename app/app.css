@@ -1,8 +1,9 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif,
-    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-sans:
+    'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+    'Noto Color Emoji';
 
   /* Type scale. `--text-*` is the namespace that generates `text-*` font-size utilities; the
      `--text-x--*` sub-properties let one class carry line-height, tracking and weight too.
@@ -26,63 +27,68 @@
   --text-label--font-weight: 600;
 }
 
-/* Semantic color tokens — components use these, never raw palette steps. Each one points at the
-   palette step the UI already used, so introducing them changed nothing visually.
-   Plain `@theme` (not `inline`) on purpose: utilities compile to `var(--color-surface)`, so a
-   future dark theme only has to redefine these variables. */
+/* Semantic color tokens — components use these, never raw palette steps.
+   Every token is a `light-dark(<light>, <dark>)` pair. Plain `@theme` (not `inline`) on purpose:
+   utilities compile to `var(--color-surface)`, and `light-dark()` resolves at the element that uses
+   the variable, so the active `color-scheme` (see :root below) picks the value. Dark text steps mirror
+   the light ones (slate 900→50, 500→400, 300→600), so the hierarchy is preserved; contrast ratios
+   are recorded in docs/tasks/tailwind-gaps/implementation_checklist.md. */
 @theme {
   /* Neutral surfaces */
-  --color-background: var(--color-slate-50);
-  --color-surface: var(--color-white);
-  --color-surface-subtle: var(--color-slate-50);
-  --color-surface-muted: var(--color-slate-100);
-  --color-overlay: var(--color-slate-900);
+  --color-background: light-dark(var(--color-slate-50), var(--color-slate-950));
+  --color-surface: light-dark(var(--color-white), var(--color-slate-900));
+  --color-surface-subtle: light-dark(var(--color-slate-50), var(--color-slate-950));
+  --color-surface-muted: light-dark(var(--color-slate-100), var(--color-slate-800));
+  --color-overlay: light-dark(var(--color-slate-900), var(--color-black));
 
   /* Text, strongest to faintest */
-  --color-foreground: var(--color-slate-900);
-  --color-foreground-body: var(--color-slate-800);
-  --color-foreground-secondary: var(--color-slate-700);
-  --color-foreground-muted: var(--color-slate-600);
-  --color-foreground-subtle: var(--color-slate-500);
-  --color-foreground-faint: var(--color-slate-400);
-  --color-foreground-disabled: var(--color-slate-300);
+  --color-foreground: light-dark(var(--color-slate-900), var(--color-slate-50));
+  --color-foreground-body: light-dark(var(--color-slate-800), var(--color-slate-100));
+  --color-foreground-secondary: light-dark(var(--color-slate-700), var(--color-slate-200));
+  --color-foreground-muted: light-dark(var(--color-slate-600), var(--color-slate-300));
+  --color-foreground-subtle: light-dark(var(--color-slate-500), var(--color-slate-400));
+  --color-foreground-faint: light-dark(var(--color-slate-400), var(--color-slate-500));
+  --color-foreground-disabled: light-dark(var(--color-slate-300), var(--color-slate-600));
 
   /* Borders and dividers */
-  --color-border: var(--color-slate-200);
-  --color-border-subtle: var(--color-slate-100);
-  --color-border-strong: var(--color-slate-300);
+  --color-border: light-dark(var(--color-slate-200), var(--color-slate-800));
+  --color-border-subtle: light-dark(var(--color-slate-100), var(--color-slate-800));
+  --color-border-strong: light-dark(var(--color-slate-300), var(--color-slate-700));
 
-  /* Brand */
-  --color-brand: var(--color-blue-600);
-  --color-brand-strong: var(--color-blue-700);
-  --color-brand-ink: var(--color-blue-900);
-  --color-brand-subtle: var(--color-blue-50);
-  --color-brand-muted: var(--color-blue-100);
-  --color-brand-accent: var(--color-blue-200);
+  /* Brand. `brand` / `brand-strong` are for text and icons; `brand-solid*` are for filled
+     backgrounds that carry white text, so they stay the same in both themes. */
+  --color-brand: light-dark(var(--color-blue-600), var(--color-blue-400));
+  --color-brand-strong: light-dark(var(--color-blue-700), var(--color-blue-300));
+  --color-brand-solid: var(--color-blue-600);
+  --color-brand-solid-strong: var(--color-blue-700);
+  --color-brand-ink: light-dark(var(--color-blue-900), var(--color-blue-200));
+  --color-brand-subtle: light-dark(var(--color-blue-50), var(--color-blue-950));
+  --color-brand-muted: light-dark(var(--color-blue-100), var(--color-blue-900));
+  --color-brand-accent: light-dark(var(--color-blue-200), var(--color-blue-800));
   --color-focus-ring: var(--color-blue-500);
 
   /* Status */
-  --color-danger: var(--color-red-600);
-  --color-danger-strong: var(--color-red-700);
+  --color-danger: light-dark(var(--color-red-600), var(--color-red-400));
+  --color-danger-strong: light-dark(var(--color-red-700), var(--color-red-300));
   --color-danger-soft: var(--color-red-500);
-  --color-danger-subtle: var(--color-red-50);
-  --color-danger-muted: var(--color-red-100);
+  --color-danger-subtle: light-dark(var(--color-red-50), var(--color-red-950));
+  --color-danger-muted: light-dark(var(--color-red-100), var(--color-red-900));
 
-  --color-success: var(--color-green-700);
+  --color-success: light-dark(var(--color-green-700), var(--color-green-400));
   --color-success-soft: var(--color-green-500);
-  --color-success-subtle: var(--color-green-50);
-  --color-success-muted: var(--color-green-100);
+  --color-success-subtle: light-dark(var(--color-green-50), var(--color-green-950));
+  --color-success-muted: light-dark(var(--color-green-100), var(--color-green-900));
 
-  --color-warning: var(--color-yellow-700);
-  --color-warning-subtle: var(--color-yellow-50);
-  --color-warning-muted: var(--color-yellow-100);
+  --color-warning: light-dark(var(--color-yellow-700), var(--color-yellow-400));
+  --color-warning-subtle: light-dark(var(--color-yellow-50), var(--color-yellow-950));
+  --color-warning-muted: light-dark(var(--color-yellow-100), var(--color-yellow-900));
 
   --color-rating: var(--color-yellow-400);
 
   /* Admin broadcast messages */
-  --color-announcement: var(--color-amber-900);
-  --color-announcement-subtle: var(--color-amber-50);
-  --color-announcement-accent: var(--color-amber-200);
+  --color-announcement: light-dark(var(--color-amber-900), var(--color-amber-200));
+  --color-announcement-subtle: light-dark(var(--color-amber-50), var(--color-amber-950));
+  --color-announcement-accent: light-dark(var(--color-amber-200), var(--color-amber-800));
   --color-announcement-ring: var(--color-amber-500);
 
   /* Third-party brand colors (share buttons) */
@@ -91,6 +97,85 @@
   --color-linkedin: #0a66c2;
   --color-whatsapp: #25d366;
   --color-telegram: #24a1de;
+}
+
+/* Chart colors (analytics). Light values are the dataviz reference palette; dark values are its dark
+   steps, validated with the dataviz validate_palette.js against the dark surface (slate-900):
+   blue/red diverging pair and the 5-step blue ramp PASS; the gray `chart-muted` is a deliberate
+   neutral, so it sits outside the categorical lightness/chroma band. */
+@theme {
+  --color-chart-blue: light-dark(#2a78d6, #338ced);
+  --color-chart-red: light-dark(#e34948, #eb6263);
+  --color-chart-good: light-dark(#0ca30c, #0aac23);
+  --color-chart-muted: light-dark(#898781, #94a3b8);
+  --color-chart-grid: light-dark(#e1e0d9, var(--color-slate-800));
+  --color-chart-axis: light-dark(#c3c2b7, var(--color-slate-700));
+  --color-chart-ramp-1: light-dark(#86b6ef, #2e6bbd);
+  --color-chart-ramp-2: light-dark(#6da7ec, #3f7fd0);
+  --color-chart-ramp-3: light-dark(#5598e7, #5593e3);
+  --color-chart-ramp-4: light-dark(#3987e5, #6fa8f0);
+  --color-chart-ramp-5: light-dark(#2a78d6, #8fbefa);
+}
+
+/* Spacing tokens. They extend the default scale (no `--spacing-*: initial`), so `p-4`, `gap-3`
+   etc. keep working. `gutter` and `card*` change with the viewport through the :root overrides
+   below: utilities compile to `var(--spacing-*)`, so one override replaces a `sm:`/`lg:` triplet
+   at every call site. */
+@theme {
+  --spacing-gutter: 1rem;
+  --spacing-card: 1.25rem;
+  --spacing-card-lg: 1.5rem;
+  --spacing-section: 1.5rem;
+  --spacing-header: 4rem;
+}
+
+@media (min-width: 40rem) {
+  :root {
+    --spacing-gutter: 1.5rem;
+    --spacing-card: 1.5rem;
+    --spacing-card-lg: 2rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --spacing-gutter: 2rem;
+  }
+}
+
+/* Color scheme. No class (System): follow the OS. `.light` / `.dark` on <html> force one scheme;
+   the root layout derives the class from the `theme` cookie. */
+:root {
+  color-scheme: light dark;
+}
+
+:root.light {
+  color-scheme: light;
+}
+
+:root.dark {
+  color-scheme: dark;
+}
+
+/* `dark:` applies when the dark theme is forced, or in System mode while the OS is dark. */
+@custom-variant dark {
+  &:where(.dark, .dark *) {
+    @slot;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    &:where(:not(.light, .light *)) {
+      @slot;
+    }
+  }
+}
+
+/* Page shell: centered, capped width, responsive side gutter. */
+@utility page-container {
+  margin-inline: auto;
+  width: 100%;
+  max-width: var(--container-5xl);
+  padding-inline: var(--spacing-gutter);
 }
 
 /* Lets the browser skip layout/paint for off-screen items in long, growing lists. */

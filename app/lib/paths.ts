@@ -32,5 +32,6 @@ export const paths = {
   chatV2Broadcast: () => '/chat-v2/broadcast',
   login: (from?: string) => (from ? `/login?from=${encodeURIComponent(from)}` : '/login'),
   logout: () => '/logout',
+  theme: () => '/theme',
   register: (from?: string) => (from ? `/register?from=${encodeURIComponent(from)}` : '/register'),
 } as const;

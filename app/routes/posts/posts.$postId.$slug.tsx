@@ -70,7 +70,7 @@ export default function PostDetail({ loaderData }: Route.ComponentProps) {
   }, [post.id]);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-section">
       <Link
         to={paths.posts()}
         className="inline-flex items-center text-sm font-semibold text-foreground-muted transition-colors hover:text-brand"
@@ -79,7 +79,7 @@ export default function PostDetail({ loaderData }: Route.ComponentProps) {
         Back to posts
       </Link>
 
-      <Card className="p-6 sm:p-8">
+      <Card className="p-card-lg">
         <div className="mb-4">
           <PostAuthorMeta
             author={post.author}
@@ -95,7 +95,7 @@ export default function PostDetail({ loaderData }: Route.ComponentProps) {
           <img
             src={coverImage}
             alt={post.openGraphMetadata?.imageAlt ?? post.title}
-            className="mb-6 max-h-96 w-full rounded-xl object-cover"
+            className="mb-6 max-h-96 w-full rounded-xl object-cover dark:brightness-90"
           />
         )}
 
@@ -114,7 +114,7 @@ export default function PostDetail({ loaderData }: Route.ComponentProps) {
         />
       </Card>
 
-      <Card className="space-y-4 p-6 sm:p-8">
+      <Card className="space-y-4 p-card-lg">
         {currentUserId && !isOwner && <CommentForm action={paths.postComments(post.id)} submitLabel="Post Comment" />}
 
         {!currentUserId && (

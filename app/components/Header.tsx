@@ -3,6 +3,7 @@ import { Form, Link, useLocation } from 'react-router';
 import { Icons } from './Icons';
 import { LogoMark } from './LogoMark';
 import { NavLink } from './NavLink';
+import { ThemeToggle } from './ThemeToggle';
 import { buttonStyles } from './Button';
 import { avatarUrl } from '../lib/images';
 import { paths } from '../lib/paths';
@@ -23,16 +24,16 @@ export function Header({ user }: { user?: UserEntity }) {
 
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-surface/95 shadow-sm backdrop-blur-md">
-      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-16 items-center justify-between">
+      <div className="page-container">
+        <div className="flex h-header items-center justify-between">
           <Link to={paths.posts()} className="group flex items-center gap-3">
             <LogoMark className="transition-transform group-hover:scale-105" />
-            <span className="text-xl font-bold tracking-tight text-foreground transition-colors group-hover:text-brand">
+            <span className="text-xl font-bold tracking-tight text-foreground transition-colors group-hover:text-brand max-[26rem]:hidden">
               PostShare
             </span>
           </Link>
 
-          <nav className="hidden gap-1 sm:flex sm:gap-2">
+          <nav className="hidden gap-1 md:flex md:gap-2 max-lg:[&_svg]:hidden">
             <NavLink to={paths.posts()} isActive={isPosts}>
               <Icons.Post />
               Posts
@@ -70,6 +71,7 @@ export function Header({ user }: { user?: UserEntity }) {
           </nav>
 
           <div className="flex items-center gap-3 sm:gap-4">
+            <ThemeToggle />
             {user ? (
               <>
                 <div className="flex items-center gap-2 border-l border-border pl-2 sm:pl-3">
@@ -107,7 +109,7 @@ export function Header({ user }: { user?: UserEntity }) {
           </div>
         </div>
 
-        <nav className="flex gap-1 pb-3 sm:hidden">
+        <nav className="flex gap-1 overflow-x-auto pb-3 md:hidden">
           <NavLink to={paths.posts()} isActive={isPosts} size="sm">
             <Icons.Post />
             Posts

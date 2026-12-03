@@ -131,10 +131,10 @@ export default function Users({ loaderData }: Route.ComponentProps) {
   const sentinelRef = useInfiniteScroll(loadMore, canLoadMore);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-section">
       <PageHeader title="Users" description="Find people in the community, near you or anywhere." />
 
-      <Card className="p-5 sm:p-6">
+      <Card className="p-card">
         <Form
           method="get"
           className="flex flex-col gap-3 sm:flex-row sm:items-end"
@@ -185,7 +185,7 @@ export default function Users({ loaderData }: Route.ComponentProps) {
       ) : items.length === 0 ? (
         <EmptyState title={isQueryTooShort ? 'Type at least 3 characters to search.' : 'No users found.'} />
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((user) => (
             <Card key={user.id} className="flex items-center gap-4 p-5 cv-auto-sm">
               <div className="relative shrink-0">

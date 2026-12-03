@@ -140,10 +140,10 @@ export default function Posts({ loaderData }: Route.ComponentProps) {
   const sentinelRef = useInfiniteScroll(loadMore, canLoadMore);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-section">
       <PageHeader title="Community Posts" description="Explore what other creators have shared." />
 
-      <Card className="p-5 sm:p-6">
+      <Card className="p-card">
         <Form
           method="get"
           className="space-y-4"
@@ -175,7 +175,7 @@ export default function Posts({ loaderData }: Route.ComponentProps) {
             <p className="text-xs text-foreground-faint">Type at least 3 characters to search.</p>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <TextField id="from" label="From" name="from" type="date" defaultValue={filters.from} />
             <TextField id="to" label="To" name="to" type="date" defaultValue={filters.to} />
             <div>
@@ -217,7 +217,7 @@ export default function Posts({ loaderData }: Route.ComponentProps) {
       ) : items.length === 0 ? (
         <EmptyState title={isQueryTooShort ? 'Type at least 3 characters to search.' : 'No posts match your search.'} />
       ) : (
-        <div className="space-y-6">
+        <div className="space-y-section">
           {items.map((post) => (
             <PostCard key={post.id} post={post} currentUserId={currentUserId} />
           ))}
