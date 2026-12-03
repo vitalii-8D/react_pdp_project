@@ -54,7 +54,7 @@ export function ChatRoomList({
   }, [actionData]);
 
   return (
-    <div className="space-y-section">
+    <div className="flex flex-col gap-section">
       <PageHeader title={title} description={subtitle} />
 
       {rooms.length === 0 ? (
@@ -72,7 +72,7 @@ export function ChatRoomList({
         </div>
       )}
 
-      <div className="space-y-4">
+      <div className="flex flex-col gap-4">
         <div>
           <h2 className="text-xl font-black tracking-tight text-foreground">Direct Messages</h2>
           <p className="mt-1 text-sm text-foreground-subtle">Search for a user to start a private conversation.</p>
@@ -81,7 +81,7 @@ export function ChatRoomList({
         <UserSearch searchAction={searchAction} startDmAction={startDmAction} />
 
         {directRooms.length > 0 && (
-          <div className="space-y-3">
+          <div className="flex flex-col gap-3">
             {directRooms.map((room) => {
               const otherParticipant = room.participants.find((participant) => participant.id !== currentUserId);
 
@@ -99,10 +99,10 @@ export function ChatRoomList({
       </div>
 
       {isAdmin && (
-        <Card className="space-y-4 p-6">
+        <Card className="flex flex-col gap-4 p-6">
           <h2 className="font-bold text-foreground">Create a room</h2>
           {actionData && 'error' in actionData && <p className="text-sm text-danger">{actionData.error}</p>}
-          <Form ref={createFormRef} method="post" className="space-y-4">
+          <Form ref={createFormRef} method="post" className="flex flex-col gap-4">
             <TextField id={`${formIdPrefix}-room-name`} name={ChatFormField.Name} label="Name" required />
             <TextField
               id={`${formIdPrefix}-room-description`}

@@ -67,7 +67,7 @@ export function ShareModal({ postId, postSlug, postTitle, open, onClose }: Share
       </h3>
       <p className="mt-0.5 truncate text-xs text-foreground-faint">&quot;{postTitle}&quot;</p>
 
-      <div className="mt-5 space-y-3">
+      <div className="mt-5 flex flex-col gap-3">
         {fetcher.state !== 'idle' && !shareLinks && !errorMsg && (
           <p className="text-sm text-foreground-faint">Loading share links…</p>
         )}

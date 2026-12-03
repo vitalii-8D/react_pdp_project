@@ -52,7 +52,7 @@ export function CommentForm({
   const error = fetcher.data?.error;
 
   return (
-    <fetcher.Form method="post" action={action} className={cn(cardClassName, 'space-y-3 p-4')}>
+    <fetcher.Form method="post" action={action} className={cn(cardClassName, 'flex flex-col gap-3 p-4')}>
       {error && <ErrorMessage message={error} />}
 
       <Textarea

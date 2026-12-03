@@ -140,20 +140,20 @@ export default function Posts({ loaderData }: Route.ComponentProps) {
   const sentinelRef = useInfiniteScroll(loadMore, canLoadMore);
 
   return (
-    <div className="space-y-section">
+    <div className="flex flex-col gap-section">
       <PageHeader title="Community Posts" description="Explore what other creators have shared." />
 
       <Card className="p-card">
         <Form
           method="get"
-          className="space-y-4"
+          className="flex flex-col gap-4"
           onSubmit={(event) => {
             if (isSearchDisabled) {
               event.preventDefault();
             }
           }}
         >
-          <div className="space-y-1">
+          <div className="flex flex-col gap-1">
             <div className="flex flex-col gap-3 sm:flex-row">
               <div className="grow">
                 <TextField
@@ -201,7 +201,7 @@ export default function Posts({ loaderData }: Route.ComponentProps) {
                       name="category"
                       value={category.name}
                       defaultChecked={selectedCategories.has(category.name)}
-                      className="rounded border-border-strong text-brand focus:ring-focus-ring"
+                      className="rounded border-border-strong text-brand outline-hidden focus-visible:ring-2 focus-visible:ring-focus-ring"
                     />
                     {category.name}
                   </label>
@@ -217,7 +217,7 @@ export default function Posts({ loaderData }: Route.ComponentProps) {
       ) : items.length === 0 ? (
         <EmptyState title={isQueryTooShort ? 'Type at least 3 characters to search.' : 'No posts match your search.'} />
       ) : (
-        <div className="space-y-section">
+        <div className="flex flex-col gap-section">
           {items.map((post) => (
             <PostCard key={post.id} post={post} currentUserId={currentUserId} />
           ))}

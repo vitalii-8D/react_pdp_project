@@ -213,7 +213,7 @@ export function ChatWindowV2({
       </div>
 
       {isAdmin && !room.isDirect && (
-        <Card className="shrink-0 space-y-2 border-announcement-accent bg-announcement-subtle/50 p-4">
+        <Card className="flex shrink-0 flex-col gap-2 border-announcement-accent bg-announcement-subtle/50 p-4">
           <p className="text-sm font-bold text-announcement">Broadcast to all rooms</p>
           <form onSubmit={handleBroadcast} className="flex gap-2">
             <Input

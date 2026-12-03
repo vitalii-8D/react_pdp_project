@@ -70,7 +70,7 @@ export default function PostDetail({ loaderData }: Route.ComponentProps) {
   }, [post.id]);
 
   return (
-    <div className="space-y-section">
+    <div className="flex flex-col gap-section">
       <Link
         to={paths.posts()}
         className="inline-flex items-center text-sm font-semibold text-foreground-muted transition-colors hover:text-brand"
@@ -114,7 +114,7 @@ export default function PostDetail({ loaderData }: Route.ComponentProps) {
         />
       </Card>
 
-      <Card className="space-y-4 p-card-lg">
+      <Card className="flex flex-col gap-4 p-card-lg">
         {currentUserId && !isOwner && <CommentForm action={paths.postComments(post.id)} submitLabel="Post Comment" />}
 
         {!currentUserId && (

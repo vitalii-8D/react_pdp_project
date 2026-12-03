@@ -67,7 +67,7 @@ export default function EditPost({ loaderData, actionData }: Route.ComponentProp
   }, [checkoutUrl, stripePublishableKey]);
 
   return (
-    <div className="max-w-2xl space-y-section">
+    <div className="flex max-w-2xl flex-col gap-section">
       <PageHeader title="Edit Post" description="Update your post and save your changes." />
 
       <PostForm

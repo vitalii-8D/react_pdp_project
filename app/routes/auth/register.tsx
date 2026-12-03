@@ -76,7 +76,7 @@ export default function Register({ actionData }: Route.ComponentProps) {
         </>
       }
     >
-      <Form method="post" className={cn(cardClassName, 'space-y-4 p-6')}>
+      <Form method="post" className={cn(cardClassName, 'flex flex-col gap-4 p-6')}>
         <input type="hidden" name={AuthFormField.From} value={from} />
         {actionData?.error && <ErrorMessage message={actionData.error} />}
         <TextField id="name" label="Name" name={AuthFormField.Name} type="text" required autoComplete="name" />

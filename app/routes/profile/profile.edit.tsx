@@ -75,10 +75,10 @@ export default function EditProfile({ loaderData, actionData }: Route.ComponentP
   const [avatarUploading, setAvatarUploading] = useState(false);
 
   return (
-    <div className="max-w-xl space-y-section">
+    <div className="flex max-w-xl flex-col gap-section">
       <PageHeader title="Edit Profile" description="Update your account information." />
 
-      <Form method="post" className={cn(cardClassName, 'space-y-5 p-card-lg')}>
+      <Form method="post" className={cn(cardClassName, 'flex flex-col gap-5 p-card-lg')}>
         {actionData?.error && <ErrorMessage message={actionData.error} />}
 
         <TextField id="name" label="Name" name={AuthFormField.Name} type="text" required defaultValue={user.name} />

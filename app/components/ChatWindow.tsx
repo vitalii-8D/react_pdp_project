@@ -255,7 +255,7 @@ export function ChatWindow({
         )}
       </Card>
 
-      <div className="shrink-0 space-y-1.5">
+      <div className="flex shrink-0 flex-col gap-1.5">
         {pendingAttachment && (
           <div className="flex w-fit items-center gap-2 rounded-xl border border-border bg-surface-subtle px-3 py-2 text-sm text-foreground-secondary">
             <Icons.Attachment className="size-4 shrink-0 text-foreground-faint" />
@@ -291,7 +291,7 @@ export function ChatWindow({
       </div>
 
       {isAdmin && !room.isDirect && (
-        <Card className="shrink-0 space-y-2 border-announcement-accent bg-announcement-subtle/50 p-4">
+        <Card className="flex shrink-0 flex-col gap-2 border-announcement-accent bg-announcement-subtle/50 p-4">
           <p className="text-sm font-bold text-announcement">Broadcast to all rooms</p>
           <form onSubmit={handleBroadcast} className="flex gap-2">
             <Input

@@ -114,7 +114,7 @@ export default function Analytics({ loaderData }: Route.ComponentProps) {
     .map((point) => ({ ...point, label: formatDate(point.period) }));
 
   return (
-    <div className="space-y-section">
+    <div className="flex flex-col gap-section">
       <PageHeader
         title="Analytics"
         description="Admin-only dashboard — user growth, engagement, and comment sentiment."
@@ -317,7 +317,7 @@ export default function Analytics({ loaderData }: Route.ComponentProps) {
         </Section>
 
         <Section title="Commenter sentiment" description="Positive (rating ≥4) vs. critical (rating ≤2) per user">
-          <div className="space-y-2">
+          <div className="flex flex-col gap-2">
             {dashboard.commenterSentiment.slice(0, 10).map((row) => {
               const total = row.positiveCount + row.criticalCount || 1;
               const positivePct = (row.positiveCount / total) * 100;

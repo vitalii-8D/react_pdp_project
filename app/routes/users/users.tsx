@@ -131,7 +131,7 @@ export default function Users({ loaderData }: Route.ComponentProps) {
   const sentinelRef = useInfiniteScroll(loadMore, canLoadMore);
 
   return (
-    <div className="space-y-section">
+    <div className="flex flex-col gap-section">
       <PageHeader title="Users" description="Find people in the community, near you or anywhere." />
 
       <Card className="p-card">

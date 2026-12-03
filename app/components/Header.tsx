@@ -28,7 +28,7 @@ export function Header({ user }: { user?: UserEntity }) {
         <div className="flex h-header items-center justify-between">
           <Link to={paths.posts()} className="group flex items-center gap-3">
             <LogoMark className="transition-transform group-hover:scale-105" />
-            <span className="text-xl font-bold tracking-tight text-foreground transition-colors group-hover:text-brand max-[26rem]:hidden">
+            <span className="hidden text-xl font-bold tracking-tight text-foreground transition-colors group-hover:text-brand xs:inline">
               PostShare
             </span>
           </Link>
