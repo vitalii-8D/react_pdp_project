@@ -3,9 +3,9 @@ import { io, type Socket } from 'socket.io-client';
 
 import { ChatSocketEvent } from '../enums/chat-socket-event.enum';
 import { UploadPurpose } from '../enums/upload-purpose.enum';
+import { useFileUpload } from '../hooks/use-file-upload';
 import { MAX_CHAT_ATTACHMENT_SIZE_BYTES } from '../lib/upload-constraints';
 import { cn } from '../lib/cn';
-import { paths } from '../lib/paths';
 import type { ChatMessageEntity, ChatRoomEntity } from '../lib/types';
 import { Badge } from './Badge';
 import { Button } from './Button';
@@ -13,6 +13,7 @@ import { Card } from './Card';
 import { ChatAttachment, ChatMessageBubble, formatFileSize } from './ChatMessageBubble';
 import { Icons } from './Icons';
 import { Input } from './Input';
+import { UploadProgress } from './UploadProgress';
 
 interface PendingAttachment {
   key: string;
@@ -65,8 +66,11 @@ export function ChatWindow({
   const [broadcastDraft, setBroadcastDraft] = useState('');
   const [broadcasting, setBroadcasting] = useState(false);
   const [pendingAttachment, setPendingAttachment] = useState<PendingAttachment | null>(null);
-  const [uploadingAttachment, setUploadingAttachment] = useState(false);
   const [attachmentError, setAttachmentError] = useState<string | null>(null);
+
+  // The window is keyed by room, so a room switch unmounts it and the hook aborts a running upload.
+  const upload = useFileUpload({ purpose: UploadPurpose.ChatAttachment, onSuccess: setPendingAttachment });
+  const uploadingAttachment = upload.isUploading;
 
   // One effect owns the whole connection: connect, subscribe, join - and tear it all down together.
   // The window is keyed by room (see chat.$roomId.tsx), and handlers only call state setters, so
@@ -139,7 +143,7 @@ export function ChatWindow({
     });
   }
 
-  async function handleFileChange(event: ChangeEvent<HTMLInputElement>) {
+  function handleFileChange(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
     event.target.value = '';
     if (!file) {
@@ -153,46 +157,7 @@ export function ChatWindow({
     }
 
     setAttachmentError(null);
-    setUploadingAttachment(true);
-
-    try {
-      const contentType = file.type || 'application/octet-stream';
-      const presignResponse = await fetch(paths.uploadsPresign(), {
-        method: 'POST',
-        body: new URLSearchParams({
-          purpose: UploadPurpose.ChatAttachment,
-          fileName: file.name,
-          contentType,
-        }),
-      });
-      const presignData = await presignResponse.json();
-      if (!presignResponse.ok || presignData.error) {
-        throw new Error(presignData.error ?? 'Could not prepare the upload.');
-      }
-
-      const { uploadUrl, publicUrl, key } = presignData as { uploadUrl: string; publicUrl: string; key: string };
-
-      const uploadResponse = await fetch(uploadUrl, {
-        method: 'PUT',
-        body: file,
-        headers: { 'Content-Type': contentType },
-      });
-      if (!uploadResponse.ok) {
-        throw new Error('Could not upload the file.');
-      }
-
-      setPendingAttachment({
-        key,
-        url: publicUrl,
-        originalFileName: file.name,
-        mimeType: contentType,
-        sizeBytes: file.size,
-      });
-    } catch (uploadError) {
-      setAttachmentError(uploadError instanceof Error ? uploadError.message : 'Upload failed.');
-    } finally {
-      setUploadingAttachment(false);
-    }
+    void upload.start(file);
   }
 
   function handleBroadcast(event: FormEvent<HTMLFormElement>) {
@@ -270,13 +235,25 @@ export function ChatWindow({
             </button>
           </div>
         )}
-        {uploadingAttachment && <p className="text-xs text-foreground-subtle">Uploading attachment…</p>}
+        <UploadProgress
+          status={upload.status}
+          progress={upload.progress}
+          attempt={upload.attempt}
+          maxAttempts={upload.maxAttempts}
+          fileName={upload.fileName}
+          error={upload.error}
+          onCancel={upload.cancel}
+          onRetry={() => {
+            setAttachmentError(null);
+            upload.retry();
+          }}
+        />
         {attachmentError && <p className="text-xs text-danger">{attachmentError}</p>}
 
         <form onSubmit={handleSendMessage} className="flex gap-2">
           <label className="flex cursor-pointer items-center justify-center rounded-xl border border-border px-3 text-foreground-subtle hover:bg-surface-subtle">
             <Icons.Attachment />
-            <input type="file" className="hidden" onChange={(event) => void handleFileChange(event)} />
+            <input type="file" className="hidden" onChange={handleFileChange} />
           </label>
           <Input
             value={draft}

@@ -1,12 +1,13 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import type { UploadPurpose } from '../enums/upload-purpose.enum';
-import { ALLOWED_IMAGE_MIME_TYPES, MAX_UPLOAD_SIZE_BYTES } from '../lib/upload-constraints';
+import { useFileUpload, UploadStatus } from '../hooks/use-file-upload';
+import { ALLOWED_IMAGE_MIME_TYPES, maxUploadSizeForPurpose } from '../lib/upload-constraints';
 import { cn } from '../lib/cn';
-import { paths } from '../lib/paths';
 import { TextField } from './TextField';
 import { buttonStyles } from './Button';
 import { fieldLabelClassName } from './Input';
+import { UploadProgress } from './UploadProgress';
 
 interface UploadedImageValue {
   key: string;
@@ -36,12 +37,6 @@ interface ImageUploadFieldProps {
   onUploadingChange?: (uploading: boolean) => void;
 }
 
-enum Status {
-  Idle = 'idle',
-  Uploading = 'uploading',
-  Error = 'error',
-}
-
 export function ImageUploadField({
   purpose,
   label,
@@ -52,87 +47,71 @@ export function ImageUploadField({
   defaultValue,
   onUploadingChange,
 }: ImageUploadFieldProps) {
-  const [preview, setPreview] = useState<string | undefined>(defaultValue?.url);
   const [current, setCurrent] = useState<UploadedImageValue | undefined>(defaultValue);
-  const [status, setStatus] = useState<Status>(Status.Idle);
-  const [errorMessage, setErrorMessage] = useState<string>();
+  // Object URL of the picked file: shown while it uploads and once it is done, never after a cancel/failure.
+  const [localPreview, setLocalPreview] = useState<string>();
+  const [validationError, setValidationError] = useState<string>();
 
-  async function handleFileChange(event: React.ChangeEvent<HTMLInputElement>) {
+  const upload = useFileUpload({
+    purpose,
+    onSuccess: setCurrent,
+  });
+  const { status, isUploading } = upload;
+
+  useEffect(() => {
+    onUploadingChange?.(isUploading);
+  }, [isUploading, onUploadingChange]);
+
+  const localPreviewRef = useRef(localPreview);
+  useEffect(() => {
+    localPreviewRef.current = localPreview;
+  }, [localPreview]);
+  useEffect(() => {
+    return () => {
+      if (localPreviewRef.current) {
+        URL.revokeObjectURL(localPreviewRef.current);
+      }
+    };
+  }, []);
+
+  function replaceLocalPreview(next: string | undefined) {
+    if (localPreview) {
+      URL.revokeObjectURL(localPreview);
+    }
+    setLocalPreview(next);
+  }
+
+  function handleFileChange(event: React.ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
+    event.target.value = '';
     if (!file) {
       return;
     }
 
     if (!ALLOWED_IMAGE_MIME_TYPES.includes(file.type)) {
-      setStatus(Status.Error);
-      setErrorMessage('Unsupported file type. Use JPEG, PNG, WebP or GIF.');
-      event.target.value = '';
+      setValidationError('Unsupported file type. Use JPEG, PNG, WebP or GIF.');
 
       return;
     }
-    if (file.size > MAX_UPLOAD_SIZE_BYTES) {
-      setStatus(Status.Error);
-      setErrorMessage('File is too large. Max size is 5MB.');
-      event.target.value = '';
+    if (file.size > maxUploadSizeForPurpose(purpose)) {
+      setValidationError('File is too large. Max size is 5MB.');
 
       return;
     }
 
-    const previousPreview = preview;
-    const previousCurrent = current;
-    const objectUrl = URL.createObjectURL(file);
-
-    setPreview(objectUrl);
-    setStatus(Status.Uploading);
-    setErrorMessage(undefined);
-    onUploadingChange?.(true);
-
-    try {
-      const presignResponse = await fetch(paths.uploadsPresign(), {
-        method: 'POST',
-        body: new URLSearchParams({
-          purpose,
-          fileName: file.name,
-          contentType: file.type,
-        }),
-      });
-      const presignData = await presignResponse.json();
-      if (!presignResponse.ok || presignData.error) {
-        throw new Error(presignData.error ?? 'Could not prepare the upload.');
-      }
-
-      const { uploadUrl, publicUrl, key } = presignData as {
-        uploadUrl: string;
-        publicUrl: string;
-        key: string;
-      };
-
-      const uploadResponse = await fetch(uploadUrl, {
-        method: 'PUT',
-        body: file,
-        headers: { 'Content-Type': file.type },
-      });
-      if (!uploadResponse.ok) {
-        throw new Error('Could not upload the file.');
-      }
-
-      setCurrent({
-        key,
-        url: publicUrl,
-        mimeType: file.type,
-        sizeBytes: file.size,
-        originalFileName: file.name,
-      });
-      setStatus(Status.Idle);
-    } catch (error) {
-      setPreview(previousPreview);
-      setCurrent(previousCurrent);
-      setStatus(Status.Error);
-      setErrorMessage(error instanceof Error ? error.message : 'Upload failed.');
-    } finally {
-      onUploadingChange?.(false);
-    }
+    setValidationError(undefined);
+    replaceLocalPreview(URL.createObjectURL(file));
+    void upload.start(file);
   }
+
+  function handleCancel() {
+    upload.cancel();
+    replaceLocalPreview(undefined);
+  }
+
+  const showLocalPreview = status === UploadStatus.Uploading || status === UploadStatus.Done;
+  const preview = showLocalPreview && localPreview ? localPreview : current?.url;
+  const errorMessage = validationError ?? (status === UploadStatus.Error ? upload.error : undefined);
 
   return (
     <div>
@@ -155,8 +134,20 @@ export function ImageUploadField({
       </label>
 
       {hint && !errorMessage && <p className="mt-1 text-xs text-foreground-faint">{hint}</p>}
-      {status === 'uploading' && <p className="mt-1 text-xs text-foreground-subtle">Uploading…</p>}
-      {errorMessage && <p className="mt-1 text-xs text-danger">{errorMessage}</p>}
+      {validationError && <p className="mt-1 text-xs text-danger">{validationError}</p>}
+      <UploadProgress
+        status={status}
+        progress={upload.progress}
+        attempt={upload.attempt}
+        maxAttempts={upload.maxAttempts}
+        fileName={upload.fileName}
+        error={upload.error}
+        onCancel={handleCancel}
+        onRetry={() => {
+          setValidationError(undefined);
+          upload.retry();
+        }}
+      />
 
       <input type="hidden" name={fieldNames.key} value={current?.key ?? ''} />
       <input type="hidden" name={fieldNames.url} value={current?.url ?? ''} />
