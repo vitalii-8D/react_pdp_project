@@ -5,6 +5,7 @@ export default [
   route('register', 'routes/auth/register.tsx'),
   route('logout', 'routes/auth/logout.tsx'),
   route('theme', 'routes/theme/theme.tsx'),
+  route('sidebar', 'routes/sidebar/sidebar.tsx'),
 
   layout('routes/app-layout.tsx', [
     index('routes/posts/posts.tsx'),

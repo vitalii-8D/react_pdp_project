@@ -2,75 +2,40 @@ import { Form, Link, useLocation } from 'react-router';
 
 import { Icons } from './Icons';
 import { LogoMark } from './LogoMark';
-import { NavLink } from './NavLink';
+import { MobileNav } from './MobileNav';
 import { ThemeToggle } from './ThemeToggle';
 import { buttonStyles } from './Button';
+import { cn } from '../lib/cn';
 import { avatarUrl } from '../lib/images';
+import type { NavGroup } from '../lib/navigation';
 import { paths } from '../lib/paths';
-import { UserRole } from '../enums/user-role.enum';
 import type { UserEntity } from '../lib/types';
 
-export function Header({ user }: { user?: UserEntity }) {
+interface HeaderProps {
+  user?: UserEntity;
+  // Signed-in navigation groups. When present the sidebar owns the logo on md+ and this bar shows the
+  // phone hamburger instead; without them (anonymous visitors) the bar carries the logo alone.
+  navGroups?: NavGroup[];
+}
+
+export function Header({ user, navGroups }: HeaderProps) {
   const location = useLocation();
-  const isMyPosts = location.pathname.startsWith(paths.myPosts());
-  const isPosts = location.pathname === paths.posts();
-  // Exact segment match - a plain prefix check would also light up Chat on /chat-v2.
-  const isChat = location.pathname === paths.chat() || location.pathname.startsWith(`${paths.chat()}/`);
-  const isChatV2 = location.pathname.startsWith(paths.chatV2());
-  const isUsers = location.pathname.startsWith(paths.users());
-  const isAnalytics = location.pathname.startsWith(paths.analytics());
-  const isAdmin = user?.role === UserRole.Admin;
   const loginHref = paths.login(location.pathname + location.search);
+  const hasSidebar = Boolean(navGroups);
 
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-surface/95 shadow-sm backdrop-blur-md">
-      <div className="page-container">
-        <div className="flex h-header items-center justify-between">
-          <Link to={paths.posts()} className="group flex items-center gap-3">
+      <div className={hasSidebar ? 'px-gutter' : 'page-container'}>
+        <div className="flex h-header items-center gap-2">
+          {navGroups && <MobileNav groups={navGroups} />}
+          <Link to={paths.posts()} className={cn('group flex items-center gap-3', hasSidebar && 'md:hidden')}>
             <LogoMark className="transition-transform group-hover:scale-105" />
             <span className="hidden text-xl font-bold tracking-tight text-foreground transition-colors group-hover:text-brand xs:inline">
               PostShare
             </span>
           </Link>
 
-          <nav className="hidden gap-1 md:flex md:gap-2 max-lg:[&_svg]:hidden">
-            <NavLink to={paths.posts()} isActive={isPosts}>
-              <Icons.Post />
-              Posts
-            </NavLink>
-            {user && (
-              <NavLink to={paths.myPosts()} isActive={isMyPosts}>
-                <Icons.MyPosts />
-                My Posts
-              </NavLink>
-            )}
-            {user && (
-              <NavLink to={paths.chat()} isActive={isChat}>
-                <Icons.Chat />
-                Chat
-              </NavLink>
-            )}
-            {user && (
-              <NavLink to={paths.chatV2()} isActive={isChatV2}>
-                <Icons.Chat />
-                Chat V2
-              </NavLink>
-            )}
-            {user && (
-              <NavLink to={paths.users()} isActive={isUsers}>
-                <Icons.Users />
-                Users
-              </NavLink>
-            )}
-            {isAdmin && (
-              <NavLink to={paths.analytics()} isActive={isAnalytics}>
-                <Icons.Analytics />
-                Analytics
-              </NavLink>
-            )}
-          </nav>
-
-          <div className="flex items-center gap-3 sm:gap-4">
+          <div className="ml-auto flex items-center gap-3 sm:gap-4">
             <ThemeToggle />
             {user ? (
               <>
@@ -108,48 +73,6 @@ export function Header({ user }: { user?: UserEntity }) {
             )}
           </div>
         </div>
-
-        <nav className="flex gap-1 overflow-x-auto pb-3 md:hidden">
-          <NavLink to={paths.posts()} isActive={isPosts} size="sm">
-            <Icons.Post />
-            Posts
-          </NavLink>
-
-          {user && (
-            <NavLink to={paths.myPosts()} isActive={isMyPosts} size="sm">
-              <Icons.MyPosts />
-              My Posts
-            </NavLink>
-          )}
-
-          {user && (
-            <NavLink to={paths.chat()} isActive={isChat} size="sm">
-              <Icons.Chat />
-              Chat
-            </NavLink>
-          )}
-
-          {user && (
-            <NavLink to={paths.chatV2()} isActive={isChatV2} size="sm">
-              <Icons.Chat />
-              Chat V2
-            </NavLink>
-          )}
-
-          {user && (
-            <NavLink to={paths.users()} isActive={isUsers} size="sm">
-              <Icons.Users />
-              Users
-            </NavLink>
-          )}
-
-          {isAdmin && (
-            <NavLink to={paths.analytics()} isActive={isAnalytics} size="sm">
-              <Icons.Analytics />
-              Analytics
-            </NavLink>
-          )}
-        </nav>
       </div>
     </header>
   );

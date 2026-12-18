@@ -2,6 +2,11 @@
 
 This React app is part of the PDP project.
 
+## Design
+
+Figma file with the design tokens, UI kit and key screens (login, sidebar navigation expanded / collapsed / phone drawer):
+[React PDP App – Design](https://www.figma.com/design/ddq5E8LBMADnnzSaDDQEoP)
+
 ## Features
 
 - 🚀 Server-side rendering
@@ -11,6 +16,13 @@ This React app is part of the PDP project.
 - 🔒 TypeScript by default
 - 🎉 TailwindCSS for styling
 - 📖 [React Router docs](https://reactrouter.com/)
+
+## Navigation
+
+Signed-in users get a grouped sidebar (Content, Community, Admin) that collapses to an icon rail; below `md` it becomes a drawer opened from the header. Anonymous visitors keep the header-only layout.
+
+- Menu items live in one place: `app/lib/navigation.ts` (add a line there to add a page).
+- The collapsed state is stored in an httpOnly `sidebar` cookie (written by the `/sidebar` resource route), so the server renders the right width on first paint.
 
 ## Getting Started
 

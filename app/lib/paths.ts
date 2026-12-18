@@ -33,5 +33,6 @@ export const paths = {
   login: (from?: string) => (from ? `/login?from=${encodeURIComponent(from)}` : '/login'),
   logout: () => '/logout',
   theme: () => '/theme',
+  sidebar: () => '/sidebar',
   register: (from?: string) => (from ? `/register?from=${encodeURIComponent(from)}` : '/register'),
 } as const;

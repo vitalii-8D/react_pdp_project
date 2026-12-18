@@ -4,37 +4,46 @@ import type { ReactNode } from 'react';
 
 const navLinkStyles = cva(
   [
-    'flex shrink-0 items-center gap-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all',
+    'flex items-center gap-3 rounded-xl py-2 text-sm font-semibold whitespace-nowrap transition-colors',
     'outline-hidden focus-visible:ring-2 focus-visible:ring-focus-ring',
   ],
   {
     variants: {
-      size: {
-        sm: 'px-3 py-1.5',
-        md: 'px-4 py-2 duration-200',
-      },
       active: {
         true: 'border border-brand-muted bg-brand-subtle text-brand-strong',
-        false: 'text-foreground-muted',
+        false: 'border border-transparent text-foreground-muted hover:bg-surface-muted hover:text-brand',
+      },
+      // Collapsed rail: icon only, centered. The label stays in the DOM (sr-only) as the accessible name.
+      collapsed: {
+        true: 'justify-center px-0',
+        false: 'px-3',
       },
     },
-    // Hover feedback only on the desktop (md) nav, and only for links that aren't already active.
-    compoundVariants: [{ size: 'md', active: false, className: 'hover:bg-surface-subtle hover:text-brand' }],
-    defaultVariants: { size: 'md', active: false },
+    defaultVariants: { active: false, collapsed: false },
   },
 );
 
 interface NavLinkProps {
   to: string;
   isActive: boolean;
-  size?: 'sm' | 'md';
+  collapsed?: boolean;
+  icon: ReactNode;
+  onNavigate?: () => void;
   children: ReactNode;
 }
 
-export function NavLink({ to, isActive, size = 'md', children }: NavLinkProps) {
+export function NavLink({ to, isActive, collapsed = false, icon, onNavigate, children }: NavLinkProps) {
   return (
-    <Link to={to} prefetch="intent" className={navLinkStyles({ size, active: isActive })}>
-      {children}
+    <Link
+      to={to}
+      prefetch="intent"
+      aria-current={isActive ? 'page' : undefined}
+      title={collapsed ? String(children) : undefined}
+      onClick={onNavigate}
+      className={navLinkStyles({ active: isActive, collapsed })}
+    >
+      {icon}
+      <span className={collapsed ? 'sr-only' : undefined}>{children}</span>
     </Link>
   );
 }
