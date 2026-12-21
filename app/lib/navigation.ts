@@ -38,6 +38,16 @@ const NAV_GROUPS: NavGroup[] = [
       { label: 'Users', to: paths.users(), icon: 'Users' },
     ],
   },
+  // Demo pages are a development aid, not part of the production app.
+  ...(process.env.NODE_ENV === 'production'
+    ? []
+    : [
+        {
+          id: 'playground',
+          label: 'Playground',
+          items: [{ label: 'Autocomplete', to: paths.autocomplete(), icon: 'Search' as const }],
+        },
+      ]),
   {
     id: 'admin',
     label: 'Admin',

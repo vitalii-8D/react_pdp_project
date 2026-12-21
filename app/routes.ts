@@ -37,6 +37,10 @@ export default [
       'routes/profile/profile.transactions.$transactionId.refund.tsx',
     ),
 
+    // Autocomplete demo; both routes 404 in production (see `assertDemoEnabled`).
+    route('autocomplete', 'routes/autocomplete/autocomplete.tsx'),
+    route('autocomplete/search', 'routes/autocomplete/autocomplete.search.tsx'),
+
     route('uploads/presign', 'routes/uploads/uploads.presign.tsx'),
 
     route('chat', 'routes/chat/chat.tsx'),
